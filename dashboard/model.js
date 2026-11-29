@@ -117,8 +117,8 @@ export function puzzleName(id) {
 }
 
 export function formatPlayTime(ms) {
-  // Display hundredths without rounding; the original milliseconds stay intact.
-  return ms == null ? '—' : formatTime(Math.floor(ms / 1000)) + '.' + String(Math.floor(ms % 1000 / 10)).padStart(2, '0');
+  // Display completed whole seconds only; the original milliseconds stay intact.
+  return ms == null ? '—' : formatTime(Math.floor(ms / 1000));
 }
 
 export function formatTime(seconds) {

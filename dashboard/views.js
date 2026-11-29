@@ -119,7 +119,7 @@ export function overview(dataset, period, state) {
   const prev = period.hasHistory ? metrics(period.priorRows, period.previousEnd) : {};
   const compare = 'vs prior ' + state.days + ' days';
   const captured = now.medianPlayMs != null;
-  const medianValue = captured ? formatPlayTime(Math.round(now.medianPlayMs)) : formatTime(now.median);
+  const medianValue = captured ? formatPlayTime(now.medianPlayMs) : formatTime(now.median);
   const medianChange = captured ? delta(now.medianPlayMs / 1000,prev.medianPlayMs == null ? null : prev.medianPlayMs / 1000,compare,{inverse:true,time:true}) :
     delta(now.median,prev.median,compare,{inverse:true,time:true});
   const coverage = period.partial ? '<p class="coverage-line">' + icon('info') + 'Coverage starts ' + dateText(dataset.start) + '. Earlier dates are unavailable.</p>' : '';

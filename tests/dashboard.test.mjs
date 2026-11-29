@@ -130,8 +130,8 @@ test('one finish duration and timestamp reach results, review details, medians a
   const dataset=readSnapshot(raw([row,legacy]));
   const model=dataset.rows[0];
   assert.equal(metrics(dataset.rows).medianPlayMs,3247);
-  assert.match(resultsPanel(dataset.rows,{page:0,reviews:{}},false),/00:03\.24(?!\d)/);
-  assert.match(details(model),/00:03\.24(?!\d)/);assert.match(details(model),/Ranked server time<\/dt><dd>00:06/);
+  assert.match(resultsPanel(dataset.rows,{page:0,reviews:{}},false),/00:03(?![.\d])/);
+  assert.match(details(model),/00:03(?![.\d])/);assert.match(details(model),/Ranked server time<\/dt><dd>00:06/);
   assert.match(resultsPanel([dataset.rows[1]],{page:0,reviews:{}},false),/00:08<small class="time-source">Server time/);
   const note={state:'flagged',note:'Review',revision:1,updatedAt:at};
   const queued=readQueuePage({asOf:at,total:1,flagged:1,attempts:[row],reviews:{[row.id]:note}});
@@ -142,9 +142,9 @@ test('one finish duration and timestamp reach results, review details, medians a
   assert.equal(readSnapshot(raw([{...row,playTimeMs:0}])).rows[0].playTimeMs,0);
 });
 
-test('solve labels truncate to two decimal digits without modifying the underlying millisecond value', () => {
-  for (const [ms, expected] of [[0,'00:00.00'],[9,'00:00.00'],[10,'00:00.01'],[3653,'00:03.65'],
-    [3751,'00:03.75'],[3985,'00:03.98'],[59999,'00:59.99'],[60000,'01:00.00'],[3600123,'1:00:00.12']]) {
+test('solve labels show completed whole seconds only without modifying the underlying millisecond value', () => {
+  for (const [ms, expected] of [[0,'00:00'],[9,'00:00'],[999,'00:00'],[1000,'00:01'],[3653,'00:03'],
+    [3751,'00:03'],[3985,'00:03'],[3999.5,'00:03'],[4000,'00:04'],[59999,'00:59'],[60000,'01:00'],[3600123,'1:00:00']]) {
     assert.equal(formatPlayTime(ms),expected);
   }
   assert.equal(formatPlayTime(null),'—');
@@ -155,7 +155,7 @@ test('Game results order uses exact times across pages, handles legacy and missi
     return {...a,playTimeMs:ms,playerFinishedAt:new Date(Date.parse(a.startedAt)+ms).toISOString()};
   };
   const faster=captured(1,-240000,3651);
-  const slower=captured(2,-120000,3659); // Both display 00:03.65; fastest still comes first.
+  const slower=captured(2,-120000,3659); // Both display 00:03; fastest still comes first.
   const legacy=attempt(3,-160000,3);
   const open=attempt(4,-100000,null);
   const expired=attempt(5,-2*DAY,null);
