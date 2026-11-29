@@ -1,6 +1,6 @@
-import {MODES, OUTCOMES, REVIEW_STATES, formatTime, metrics, puzzleName} from './model.js?v=4';
+import {MODES, OUTCOMES, REVIEW_STATES, formatPlayTime, formatTime, metrics, puzzleName} from './model.js?v=7';
 import {icon} from './icons.js?v=4';
-import {dateText, localDateTime, zoneLabel} from './time.js?v=4';
+import {dateText, localDateTime, zoneLabel} from './time.js?v=7';
 
 export const escapeText = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const num = n => new Intl.NumberFormat('en-US').format(n);
@@ -13,7 +13,7 @@ export const pageTitle = key => labels[key][0];
 export function select(label, action, options, current, symbol = '') {
   return '<label class="select-wrap">' + (symbol ? icon(symbol) : '') + '<span class="sr">' + label + '</span><select data-filter="' + action + '" aria-label="' + label + '">' +
     Object.entries(options).map(([value, title]) => '<option value="' + value + '"' + (String(current) === value ? ' selected' : '') + '>' + title + '</option>').join('') +
-    '</select>' + icon('down') + '</label>';
+    '</select></label>';
 }
 export function heading(view, options = '') {
   const [title, desc] = labels[view];
@@ -106,8 +106,10 @@ export function resultTable(rows, reviews, reviewMode = false) {
   const body = rows.map(row => {
     const review = reviews[row.id];
     const status = review ? '<span class="review-pill ' + review.state + '">' + REVIEW_STATES[review.state] + '</span>' : '<span class="quiet">—</span>';
+    let solveTime = formatPlayTime(row.playTimeMs);
+    if (row.playTimeMs == null && row.seconds != null) solveTime = formatTime(row.seconds) + '<small class="time-source">Server time</small>';
     const title = escapeText(puzzleName(row.puzzle));
-    return '<tr><td><button data-id="' + row.id + '" class="row-title" aria-label="Inspect ' + title + '"><span class="row-icon ' + row.mode + '">' + icon(row.mode) + '</span><span><b>' + title + '</b><small>' + (row.difficulty ? cap(row.difficulty) + ' · ' : '') + row.grid + ' × ' + row.grid + '</small></span></button></td><td>' + MODES[row.mode] + '</td><td>' + outcomeBadge(row.outcome) + '</td><td class="tabular">' + formatTime(row.seconds) + '</td><td>' + (reviewMode ? status : localDateTime(row.started)) + '</td><td><button class="row-open" data-id="' + row.id + '" aria-label="Open attempt ' + row.id.slice(-8) + '">' + icon('chevron') + '</button></td></tr>';
+    return '<tr><td><button data-id="' + row.id + '" class="row-title" aria-label="Inspect ' + title + '"><span class="row-icon ' + row.mode + '">' + icon(row.mode) + '</span><span><b>' + title + '</b><small>' + (row.difficulty ? cap(row.difficulty) + ' · ' : '') + row.grid + ' × ' + row.grid + '</small></span></button></td><td>' + MODES[row.mode] + '</td><td>' + outcomeBadge(row.outcome) + '</td><td class="tabular">' + solveTime + '</td><td>' + (reviewMode ? status : localDateTime(row.started)) + '</td><td><button class="row-open" data-id="' + row.id + '" aria-label="Open attempt ' + row.id.slice(-8) + '">' + icon('chevron') + '</button></td></tr>';
   }).join('');
   return '<div class="table-scroll"><table class="results-table"><thead><tr><th>Puzzle</th><th>Mode</th><th>Outcome</th><th>Solve time</th><th>' + (reviewMode ? 'Review' : 'Started') + '</th><th><span class="sr">Inspect</span></th></tr></thead><tbody>' + body + '</tbody></table></div>';
 }
@@ -116,12 +118,16 @@ export function overview(dataset, period, state) {
   const now = metrics(period.rows);
   const prev = period.hasHistory ? metrics(period.priorRows, period.previousEnd) : {};
   const compare = 'vs prior ' + state.days + ' days';
+  const captured = now.medianPlayMs != null;
+  const medianValue = captured ? formatPlayTime(Math.round(now.medianPlayMs)) : formatTime(now.median);
+  const medianChange = captured ? delta(now.medianPlayMs / 1000,prev.medianPlayMs == null ? null : prev.medianPlayMs / 1000,compare,{inverse:true,time:true}) :
+    delta(now.median,prev.median,compare,{inverse:true,time:true});
   const coverage = period.partial ? '<p class="coverage-line">' + icon('info') + 'Coverage starts ' + dateText(dataset.start) + '. Earlier dates are unavailable.</p>' : '';
   return heading('overview', dateSelect(state.days) + exportButton) + coverage +
     '<section class="hero"><div class="hero-content"><div class="hero-label">' + icon('shield') + 'Verified solves</div><strong class="hero-value">' + num(now.verified) + '</strong><div class="hero-change">' + delta(now.verified,prev.verified,compare) + '</div></div>' + puzzleArt() + '</section>' +
     '<div class="kpi-row">' + kpi('Ranked attempts',num(now.attempts),'layers','peach',delta(now.attempts,prev.attempts,compare)) +
     kpi('Completion rate',now.rate == null ? '—' : now.rate.toFixed(1) + '<small>%</small>','target','mint',delta(now.rate,prev.rate,compare,{points:true})) +
-    kpi('Median solve time',formatTime(now.median),'timer','lilac',delta(now.median,prev.median,compare,{inverse:true,time:true})) + '</div>' +
+    kpi(captured?'Median solve time':'Median ranked server time',medianValue,'timer','lilac',medianChange) + '</div>' +
     '<div class="analytics-row">' + activity(period.trend) + modeMix(now.modes,now.verified) + '</div>' +
     '<section class="card recent"><div class="card-heading"><div><h2>Recent attempts</h2><p>Latest ranked starts in this period</p></div>' + textLink('#results','View all') + '</div>' + resultTable(period.rows.slice(0,5),state.reviews) + '</section>';
 }
@@ -149,8 +155,8 @@ export function listView(filtered, state, reviewMode, queuePanel) {
 }
 
 export function details(row, review) {
-  const values = [['Mode',MODES[row.mode]],['Grid',row.grid + ' × ' + row.grid],['Started',dateTime(row.started)],['Completed',row.completed!==null ? dateTime(row.completed) : '—'],
-    ['Solve time',formatTime(row.seconds)],['Mistakes',row.mistakes ?? '—'],['Stars',row.stars === null ? '—' : row.stars + ' / 3'],['Daily difficulty',row.difficulty ? cap(row.difficulty) : '—']];
+  const values = [['Mode',MODES[row.mode]],['Grid',row.grid + ' × ' + row.grid],['Started',dateTime(row.started)],['Player finished on device',localDateTime(row.playerFinished,true)],
+    ['Solve time',formatPlayTime(row.playTimeMs)],['Verified at',localDateTime(row.completed,true)],['Ranked server time',formatTime(row.seconds)],['Mistakes',row.mistakes ?? '—'],['Stars',row.stars === null ? '—' : row.stars + ' / 3'],['Daily difficulty',row.difficulty ? cap(row.difficulty) : '—']];
   return '<div class="detail-head"><span class="kpi-icon lilac">' + icon(row.mode) + '</span><button class="square" data-action="close" aria-label="Close attempt">' + icon('close') + '</button></div><h2 id="detail-name">' + escapeText(puzzleName(row.puzzle)) + '</h2><p class="detail-id">Attempt ' + row.id + '</p>' + outcomeBadge(row.outcome) +
     '<dl class="detail-grid">' + values.map(([key,v]) => '<div><dt>' + key + '</dt><dd>' + v + '</dd></div>').join('') + '</dl><div class="review-heading"><h3>Operator review</h3>' +
     (review ? '<span class="review-pill ' + review.state + '">' + REVIEW_STATES[review.state] + '</span>' : '') + '</div><p class="field-help">' + (review?.reviewedBy ? 'Last saved by ' + escapeText(review.reviewedBy) + ' · ' + dateTime(Date.parse(review.updatedAt)) + '.' : 'Saved to the game server.') + ' Reviews leave the verified score intact.</p><label class="note-label" for="review-note">Review note</label><textarea id="review-note" rows="3" maxlength="600" placeholder="What should be checked?">' + escapeText(review?.note || '') + '</textarea><p id="review-error" class="field-error" role="alert"></p>' +

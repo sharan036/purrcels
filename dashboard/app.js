@@ -1,10 +1,10 @@
-import {cleanReview, filterResults, ID_PATTERN, readQueuePage, readSnapshot, resultsCsv, selectPeriod} from './model.js?v=4';
-import {createAdmin} from './admin.js?v=6';
+import {cleanReview, filterResults, ID_PATTERN, readQueuePage, readSnapshot, resultsCsv, selectPeriod} from './model.js?v=7';
+import {createAdmin} from './admin.js?v=7';
 import {request, reportingZone} from './session.js?v=5';
-import {timeZone, localDateKey, localDateTime, zoneLabel} from './time.js?v=4';
+import {timeZone, localDateKey, localDateTime, zoneLabel} from './time.js?v=7';
 import {icon} from './icons.js?v=6';
-import {details, escapeText, listView, overview, pageTitle, resultsPanel} from './views.js?v=4';
-import {dataSources} from './resources.js?v=4';
+import {details, escapeText, listView, overview, pageTitle, resultsPanel} from './views.js?v=7';
+import {dataSources} from './resources.js?v=7';
 
 const $ = query => document.querySelector(query);
 const content = $('#content'), dialog = $('#record-dialog');

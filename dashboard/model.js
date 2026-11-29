@@ -1,4 +1,4 @@
-import {timeZone, isDayBoundary, localDateKey, localISO, shiftLocalDays} from './time.js?v=4';
+import {timeZone, isDayBoundary, localDateKey, localISO, shiftLocalDays} from './time.js?v=7';
 
 export const DAY = 86_400_000;
 export const MAX_ROWS = 50_000;
@@ -49,8 +49,12 @@ function readAttempts(attempts, start, asOf) {
       if (!Number.isFinite(completed) || completed < started || completed > asOf || completed > expires ||
           !integerIn(seconds, 1, 86400) || !integerIn(mistakes, 0, 3) || !integerIn(stars, 1, 3)) invalid();
     } else if (seconds !== null || mistakes !== null || stars !== null) invalid();
+    const playTimeMs = raw.playTimeMs ?? null;
+    const playerFinished = raw.playerFinishedAt == null ? null : timestamp(raw.playerFinishedAt);
+    if ((playTimeMs === null) !== (playerFinished === null) || (playTimeMs !== null &&
+        (completed === null || !integerIn(playTimeMs, 0, DAY) || !Number.isFinite(playerFinished)))) invalid();
     const outcome = completed !== null ? 'verified' : (asOf > expires ? 'expired' : 'open');
-    return {id, puzzle, mode, grid, difficulty, started, expires, completed, seconds, mistakes, stars, outcome};
+    return {id, puzzle, mode, grid, difficulty, started, expires, completed, seconds, playTimeMs, playerFinished, mistakes, stars, outcome};
   });
   rows.sort((a, b) => b.started - a.started || a.id.localeCompare(b.id));
   return rows;
@@ -90,12 +94,16 @@ export function selectPeriod(dataset, days, mode = 'all') {
 
 export function metrics(rows, cutoff = Infinity) {
   const solved = rows.filter(row => row.completed !== null && row.completed <= cutoff);
-  const times = solved.map(row => row.seconds).sort((a, b) => a - b);
-  const mid = Math.floor(times.length / 2);
-  const median = times.length ? (times[mid] + times[(times.length - 1) >> 1]) / 2 : null;
+  function medianOf(values) {
+    if (!values.length) return null;
+    values.sort((a,b)=>a-b);
+    return (values[Math.floor(values.length/2)] + values[Math.floor((values.length-1)/2)]) / 2;
+  }
+  const median = medianOf(solved.map(row=>row.seconds));
+  const medianPlayMs = medianOf(solved.flatMap(row=>row.playTimeMs==null?[]:[row.playTimeMs]));
   const modes = {campaign: 0, daily: 0, tower: 0};
   for (const row of solved) modes[row.mode]++;
-  return {attempts: rows.length, verified: solved.length, rate: rows.length ? solved.length / rows.length * 100 : null, median, modes};
+  return {attempts: rows.length, verified: solved.length, rate: rows.length ? solved.length / rows.length * 100 : null, median, medianPlayMs, modes};
 }
 
 export function puzzleName(id) {
@@ -108,12 +116,16 @@ export function puzzleName(id) {
   return id;
 }
 
+export function formatPlayTime(ms) {
+  return ms == null ? '—' : formatTime(Math.floor(ms / 1000)) + '.' + String(ms % 1000).padStart(3, '0');
+}
+
 export function formatTime(seconds) {
   if (seconds === null) return '—';
   const whole = Math.round(seconds);
   const hours = Math.floor(whole / 3600);
   const mins = Math.floor(whole / 60) % 60;
-  return (hours ? hours + ':' + String(mins).padStart(2, '0') : mins) + ':' + String(whole % 60).padStart(2, '0');
+  return ((hours ? hours + ':' : '') + String(mins).padStart(2, '0')) + ':' + String(whole % 60).padStart(2, '0');
 }
 
 export function filterResults(rows, filters, reviews) {
@@ -141,10 +153,12 @@ export function resultsCsv(rows, reviews) {
     if (/^\s*[=+@-]/.test(s) || /^[\t\r\n]/.test(s)) s = "'" + s;
     return '"' + s.replaceAll('"', '""') + '"';
   }
-  const header = ['attempt_key','puzzle','mode','daily_difficulty','grid_size','started_utc','outcome','seconds','mistakes','stars','review_state','review_note','reviewed_by','review_updated_utc','started_local','review_updated_local','time_zone'];
+  const header = ['attempt_key','puzzle','mode','daily_difficulty','grid_size','started_utc','outcome','seconds','mistakes','stars','review_state','review_note','reviewed_by','review_updated_utc','started_local','review_updated_local','time_zone','play_time_ms','player_finished_utc','player_finished_local','verified_utc'];
   const lines = rows.map(row => [row.id, row.puzzle, row.mode, row.difficulty, row.grid,
     new Date(row.started).toISOString(), row.outcome, row.seconds, row.mistakes, row.stars,
     reviews[row.id]?.state, reviews[row.id]?.note, reviews[row.id]?.reviewedBy, reviews[row.id]?.updatedAt,
-    localISO(row.started),localISO(reviews[row.id]?.updatedAt),timeZone]);
+    localISO(row.started),localISO(reviews[row.id]?.updatedAt),timeZone,row.playTimeMs,
+    row.playerFinished == null ? null : new Date(row.playerFinished).toISOString(),localISO(row.playerFinished),
+    row.completed == null ? null : new Date(row.completed).toISOString()]);
   return [header, ...lines].map(line => line.map(cell).join(',')).join('\r\n') + '\r\n';
 }

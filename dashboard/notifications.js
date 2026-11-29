@@ -1,6 +1,8 @@
-import {escapeText as e, num} from './views.js?v=4';
-import {localDateTime} from './time.js?v=4';
-import {head} from './admin-views.js?v=6';
+import {escapeText as e, num} from './views.js?v=7';
+import {localDateTime} from './time.js?v=7';
+import {head} from './admin-views.js?v=7';
+
+import {createPlayerPicker} from './player-picker.js?v=7';
 
 const audiences={player:'One player',all:'All opted-in players',nonowners:'Players without the Cozy Cat Pack'};
 const destinations={daily:'Daily Bento',shop:'Fish Treat Shop'};
@@ -25,7 +27,12 @@ export function historyView(data,page) {
 function compose(uid) {
   return '<form id="push-form" class="card admin-card push-form"><h2>New notification</h2><div class="push-fields">'+
     '<label>Audience<select name="audience">'+options(audiences,uid?'player':'nonowners')+'</select></label>'+
-    '<label data-player-field '+(uid?'':'hidden')+'>Player UID<input name="uid" maxlength="128" value="'+e(uid||'')+'" '+(uid?'required':'disabled')+' autocomplete="off"><small>Find an account in <a href="#players">Players</a>.</small></label>'+
+    '<div class="player-picker" data-player-field '+(uid?'':'hidden')+'><label for="push-player-uid">Player UID</label>'+
+      '<select id="push-player-uid" name="uid" '+(uid?'required':'disabled')+'><option value="">Select a player…</option>'+
+      (uid?'<option value="'+e(uid)+'" selected>'+e(uid)+'</option>':'')+'</select>'+
+      '<details><summary>Search by name or UID</summary><label class="sr" for="push-player-search">Search players</label>'+
+      '<input id="push-player-search" type="search" maxlength="128" autocomplete="off" placeholder="Name or UID"></details>'+
+      '<small role="status" aria-live="polite"></small><button class="picker-more" type="button" data-more-players hidden>Load more players</button></div>'+
     '<label>Open on tap<select name="destination">'+options(destinations,'shop')+'</select></label>'+
     '<label class="push-wide">Title<input name="title" maxlength="65" required></label>'+
     '<label class="push-wide">Message<textarea name="body" rows="2" maxlength="220" required></textarea><small>Players may see this text on their lock screen.</small></label></div>'+
@@ -40,9 +47,10 @@ export function reviewView(draft,reach) {
 }
 export function createNotifications(content,call,notify) {
   let epoch=0,request=0,page=0,pendingUid=null,review=null,busy=false,active=false;
+  let picker=null;
   const el=id=>content.querySelector('#'+id);
   const error=msg=>{const node=el('push-error');if(node)node.textContent=msg;};
-  function leave(){epoch++;request++;active=false;review=null;busy=false;}
+  function leave(){picker?.destroy();picker=null;epoch++;request++;active=false;review=null;busy=false;}
   function reset(){leave();pendingUid=null;}
   async function refresh() {
     if(!active)return;
@@ -52,9 +60,13 @@ export function createNotifications(content,call,notify) {
       if(!active || version!==request)return;
       const entry=el('push-compose');
       if(!data.canSend) {
-        review=null;
+        review=null;picker?.destroy();picker=null;
         entry.innerHTML='<section class="card admin-card"><h2>Sending is unavailable</h2><p>'+ (data.ready?'Game writes are disabled on this server.':'The game server needs the Studio notifications database migration.')+'</p></section>';
-      } else if(!el('push-form')) entry.innerHTML=compose(pendingUid);
+      } else if(!el('push-form')) {
+        entry.innerHTML=compose(pendingUid);
+        picker=createPlayerPicker(el('push-form'),call);
+        picker.update(Boolean(pendingUid));
+      }
       el('push-commerce').innerHTML=commerceView(data.products);
       el('push-history').innerHTML=historyView(data,page);
       error('');
@@ -76,8 +88,7 @@ export function createNotifications(content,call,notify) {
     if(!form)return;
     for(const item of form.elements)item.disabled=false;
     const single=form.elements.audience.value==='player';
-    form.querySelector('[data-player-field]').hidden=!single;
-    form.elements.uid.disabled=!single;form.elements.uid.required=single;
+    picker?.update(single);
   }
   content.addEventListener('change',event=>{
     if(active && event.target.form?.id==='push-form' && event.target.name==='audience')unfreeze();
@@ -90,7 +101,7 @@ export function createNotifications(content,call,notify) {
     const draft={audience,uid:audience==='player'?String(fields.get('uid')).trim():null,destination:fields.get('destination'),
       title:String(fields.get('title')).trim(),body:String(fields.get('body')).trim()};
     if(!draft.title || !draft.body || (audience==='player' && !draft.uid)){error('Complete the audience, title and message.');return;}
-    busy=true;error('');for(const item of form.elements)item.disabled=true;
+    busy=true;error('');picker?.update(audience==='player',true);for(const item of form.elements)item.disabled=true;
     try {
       const reach=await call('notification-preview',{audience,uid:draft.uid});
       if(ticket!==epoch)return;
