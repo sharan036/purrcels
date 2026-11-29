@@ -1,6 +1,6 @@
-import {escapeText as e,num} from './views.js?v=7';
+import {escapeText as e,num} from './views.js?v=8';
 import {icon} from './icons.js?v=4';
-import {MODES,formatPlayTime} from './model.js?v=7';
+import {MODES,formatPlayTime} from './model.js?v=8';
 import {localDateTime as when, zoneLabel} from './time.js?v=7';
 const displayName=u=>u.name||u.profile?.display_name||u.identity?.name||'Player';
 function valueText(key,value) {

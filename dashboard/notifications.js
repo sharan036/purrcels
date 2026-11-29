@@ -1,6 +1,6 @@
-import {escapeText as e, num} from './views.js?v=7';
+import {escapeText as e, num} from './views.js?v=8';
 import {localDateTime} from './time.js?v=7';
-import {head} from './admin-views.js?v=7';
+import {head} from './admin-views.js?v=8';
 
 import {createPlayerPicker} from './player-picker.js?v=7';
 

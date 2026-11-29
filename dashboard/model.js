@@ -117,7 +117,8 @@ export function puzzleName(id) {
 }
 
 export function formatPlayTime(ms) {
-  return ms == null ? '—' : formatTime(Math.floor(ms / 1000)) + '.' + String(ms % 1000).padStart(3, '0');
+  // Display completed whole seconds only; the original milliseconds stay intact.
+  return ms == null ? '—' : formatTime(Math.floor(ms / 1000));
 }
 
 export function formatTime(seconds) {
@@ -126,6 +127,17 @@ export function formatTime(seconds) {
   const hours = Math.floor(whole / 3600);
   const mins = Math.floor(whole / 60) % 60;
   return ((hours ? hours + ':' : '') + String(mins).padStart(2, '0')) + ':' + String(whole % 60).padStart(2, '0');
+}
+
+// Operator view only: compare the original, unformatted duration, not its label.
+export function sortResultsBySolveTime(rows) {
+  const duration = row => row.outcome === 'verified'
+    ? (row.playTimeMs ?? (row.seconds == null ? Infinity : row.seconds * 1000))
+    : Infinity;
+  return [...rows].sort((a, b) => {
+    const first = duration(a), second = duration(b);
+    return first === second ? b.started - a.started || a.id.localeCompare(b.id) : first < second ? -1 : 1;
+  });
 }
 
 export function filterResults(rows, filters, reviews) {

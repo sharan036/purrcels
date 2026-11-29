@@ -1,6 +1,6 @@
-import {createNotifications} from './notifications.js?v=7';
-import {escapeText as escape} from './views.js?v=7';
-import {statsView,trendView,moderationCounts,listShell,listResults,detailView,identityView,historyView,decisionForm,auditView,head} from './admin-views.js?v=7';
+import {createNotifications} from './notifications.js?v=8';
+import {escapeText as escape} from './views.js?v=8';
+import {statsView,trendView,moderationCounts,listShell,listResults,detailView,identityView,historyView,decisionForm,auditView,head} from './admin-views.js?v=8';
 
 const loading='<p class="admin-muted" role="status">Loading…</p>';
 const unavailable=(message,retry)=>'<p class="admin-muted" role="status">'+escape(message)+'</p><button type="button" class="button" data-admin="'+retry+'">Retry</button>';

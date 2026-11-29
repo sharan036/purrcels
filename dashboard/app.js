@@ -1,10 +1,10 @@
-import {cleanReview, filterResults, ID_PATTERN, readQueuePage, readSnapshot, resultsCsv, selectPeriod} from './model.js?v=7';
-import {createAdmin} from './admin.js?v=7';
+import {cleanReview, filterResults, ID_PATTERN, readQueuePage, readSnapshot, resultsCsv, selectPeriod, sortResultsBySolveTime} from './model.js?v=8';
+import {createAdmin} from './admin.js?v=8';
 import {request, reportingZone} from './session.js?v=5';
 import {timeZone, localDateKey, localDateTime, zoneLabel} from './time.js?v=7';
 import {icon} from './icons.js?v=6';
-import {details, escapeText, listView, overview, pageTitle, resultsPanel} from './views.js?v=7';
-import {dataSources} from './resources.js?v=7';
+import {details, escapeText, listView, overview, pageTitle, resultsPanel} from './views.js?v=8';
+import {dataSources} from './resources.js?v=8';
 
 const $ = query => document.querySelector(query);
 const content = $('#content'), dialog = $('#record-dialog');
@@ -221,7 +221,9 @@ function currentRows() {
   if (!dataset) return [];
   const base = currentView === 'reviews' ? dataset.rows.filter(row => state.reviews[row.id] && (state.mode==='all' || row.mode===state.mode)) :
     selectPeriod(dataset,state.days,currentView === 'overview' ? 'all' : state.mode).rows;
-  return currentView === 'overview' ? base : filterResults(base,state.filters,state.reviews);
+  if (currentView === 'overview') return base;
+  const filtered = filterResults(base,state.filters,state.reviews);
+  return currentView === 'results' ? sortResultsBySolveTime(filtered) : filtered;
 }
 function render() {
   if (!identity) return;

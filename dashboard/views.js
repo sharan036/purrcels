@@ -1,4 +1,4 @@
-import {MODES, OUTCOMES, REVIEW_STATES, formatPlayTime, formatTime, metrics, puzzleName} from './model.js?v=7';
+import {MODES, OUTCOMES, REVIEW_STATES, formatPlayTime, formatTime, metrics, puzzleName} from './model.js?v=8';
 import {icon} from './icons.js?v=4';
 import {dateText, localDateTime, zoneLabel} from './time.js?v=7';
 
@@ -100,7 +100,7 @@ function empty(title, body) {
   return '<div class="empty"><span>' + icon('results') + '</span><strong>' + title + '</strong><p>' + body + '</p></div>';
 }
 
-export function resultTable(rows, reviews, reviewMode = false) {
+export function resultTable(rows, reviews, reviewMode = false, fastestFirst = false) {
   if (!rows.length) return empty(reviewMode ? 'No matching reviews' : 'No attempts in this view',
     reviewMode ? 'Flag an attempt in Game results or change the review filter.' : 'Try another period, mode or search term.');
   const body = rows.map(row => {
@@ -111,7 +111,7 @@ export function resultTable(rows, reviews, reviewMode = false) {
     const title = escapeText(puzzleName(row.puzzle));
     return '<tr><td><button data-id="' + row.id + '" class="row-title" aria-label="Inspect ' + title + '"><span class="row-icon ' + row.mode + '">' + icon(row.mode) + '</span><span><b>' + title + '</b><small>' + (row.difficulty ? cap(row.difficulty) + ' · ' : '') + row.grid + ' × ' + row.grid + '</small></span></button></td><td>' + MODES[row.mode] + '</td><td>' + outcomeBadge(row.outcome) + '</td><td class="tabular">' + solveTime + '</td><td>' + (reviewMode ? status : localDateTime(row.started)) + '</td><td><button class="row-open" data-id="' + row.id + '" aria-label="Open attempt ' + row.id.slice(-8) + '">' + icon('chevron') + '</button></td></tr>';
   }).join('');
-  return '<div class="table-scroll"><table class="results-table"><thead><tr><th>Puzzle</th><th>Mode</th><th>Outcome</th><th>Solve time</th><th>' + (reviewMode ? 'Review' : 'Started') + '</th><th><span class="sr">Inspect</span></th></tr></thead><tbody>' + body + '</tbody></table></div>';
+  return '<div class="table-scroll"><table class="results-table"><thead><tr><th>Puzzle</th><th>Mode</th><th>Outcome</th><th' + (fastestFirst ? ' aria-sort="ascending"' : '') + '>Solve time</th><th>' + (reviewMode ? 'Review' : 'Started') + '</th><th><span class="sr">Inspect</span></th></tr></thead><tbody>' + body + '</tbody></table></div>';
 }
 
 export function overview(dataset, period, state) {
@@ -119,7 +119,7 @@ export function overview(dataset, period, state) {
   const prev = period.hasHistory ? metrics(period.priorRows, period.previousEnd) : {};
   const compare = 'vs prior ' + state.days + ' days';
   const captured = now.medianPlayMs != null;
-  const medianValue = captured ? formatPlayTime(Math.round(now.medianPlayMs)) : formatTime(now.median);
+  const medianValue = captured ? formatPlayTime(now.medianPlayMs) : formatTime(now.median);
   const medianChange = captured ? delta(now.medianPlayMs / 1000,prev.medianPlayMs == null ? null : prev.medianPlayMs / 1000,compare,{inverse:true,time:true}) :
     delta(now.median,prev.median,compare,{inverse:true,time:true});
   const coverage = period.partial ? '<p class="coverage-line">' + icon('info') + 'Coverage starts ' + dateText(dataset.start) + '. Earlier dates are unavailable.</p>' : '';
@@ -137,8 +137,8 @@ export function resultsPanel(filtered, state, reviewMode, serverTotal) {
   const pages = Math.max(1,Math.ceil(total / 12));
   const page = Math.max(1,Math.min(state.page,pages));
   const start = (page-1)*12;
-  return '<div class="card-heading"><div><h2>' + (reviewMode ? 'Reviewed attempts' : 'Ranked attempts') + '</h2><p>' + num(total) + ' matching ' + (total === 1 ? 'attempt' : 'attempts') + '</p></div></div>' +
-    resultTable(serverTotal==null?filtered.slice(start,start+12):filtered,state.reviews,reviewMode) + '<div class="pagination"><span>' +
+  return '<div class="card-heading"><div><h2>' + (reviewMode ? 'Reviewed attempts' : 'Ranked attempts') + '</h2><p>' + num(total) + ' matching ' + (total === 1 ? 'attempt' : 'attempts') + (reviewMode ? '' : ' · Fastest solve first') + '</p></div></div>' +
+    resultTable(serverTotal==null?filtered.slice(start,start+12):filtered,state.reviews,reviewMode,!reviewMode) + '<div class="pagination"><span>' +
     (total ? num(start+1) + '–' + num(Math.min(start+12,total)) + ' of ' + num(total) : '0 attempts') + '</span><div><button class="button small" data-action="prev"' + (page===1?' disabled':'') + '>Previous</button><button class="button small" data-action="next"' + (page===pages?' disabled':'') + '>Next</button></div></div>';
 }
 
