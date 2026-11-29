@@ -1,89 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy | Purrcels: Cat Logic Puzzle</title>
-  <meta name="description" content="How the Purrcels website and the Purrcels: Cat Logic Puzzle Android mobile app handle information.">
-  <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | Purrcels</title>
+<link rel="canonical" href="https://purrcels.devinnovations.co.in/privacy/">
+<script>
+  window.location.replace("https://purrcels.devinnovations.co.in/privacy/" + window.location.search + window.location.hash);
+</script>
+<meta http-equiv="refresh" content="0; url=https://purrcels.devinnovations.co.in/privacy/">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <nav class="nav glass" aria-label="Main navigation">
-      <a class="brand" href="./"><img src="assets/app-mark.webp" width="38" height="28" alt="">Purrcels</a>
-      <a class="button primary nav-play" href="./#puzzle">Play puzzle <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
-  <main id="main" class="legal wrap">
-    <p class="eyebrow">Purrcels website &amp; Android game</p>
-    <h1>Privacy Policy</h1>
-    <p><strong>Last updated:</strong> November 29, 2026</p>
-    <p>This policy explains how the Purrcels developer and operator ("we", "us") handles information when you use <strong>Purrcels: Cat Logic Puzzle</strong> for Android (<code>com.purrcels</code>), its website at <a href="https://purrcels.devinnovations.co.in/">purrcels.devinnovations.co.in</a>, or the associated Purrcels Studio dashboard.</p>
-    <p><strong>Privacy contact:</strong> <a href="mailto:dev.labs036@gmail.com">dev.labs036@gmail.com</a>. To ask for your Purrcels account and associated data to be deleted, go directly to <a href="#account-deletion">request account deletion</a>.</p>
-
-    <h2>1. Playing on the website</h2>
-    <p>The browser puzzle does not require an account. Its board and moves stay in the open page and reset when it reloads. The public website is hosted using GitHub Pages; its hosting and network services may receive technical information such as your IP address, requested pages and browser information to deliver and secure the site. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. This is separate from the Android game and its advertising and analytics services.</p>
-
-    <h2>2. Mobile gameplay and account connection</h2>
-    <p>You can play as a guest without connecting a game account. The app stores local puzzle progress, unfinished boards, achievements, settings and guest Fish Treats using on-device storage. Android backup or device-transfer features may retain or restore eligible local data according to your device settings. Guest play does not itself create an authenticated cloud game profile; when you connect an account, eligible progress and preferences can be synchronized to that account. Online features and third-party SDKs described below can still communicate with their services when the device is online, including in guest mode.</p>
-    <p>Connecting to Google Play Games and Firebase Authentication enables cloud progress, achievements, ranked participation and a secure wallet. We process your game player ID and display name, Firebase account identifier (UID), authentication credentials or tokens, and linked-provider information. Google and Firebase may also process basic Google account profile information, such as an account name or email address where provided, to authenticate or recover the connection. We do not ask for your Google password. The app uses Google identity information for authentication, linking the correct game profile, account recovery and Play Games features; it is not used to target advertising based on your Google account identity.</p>
-
-    <h2>3. Cloud game data and public rankings</h2>
-    <p>For a connected account, the Purrcels game API stores and synchronizes your game profile and chosen cat avatar, puzzle completions, campaign and Tower progress, achievement and streak information, gameplay preferences, and timestamps. Ranked features may process issued puzzle boards, completed positions or move proofs, difficulty, mistakes, stars and solve durations (including precise captured milliseconds) to verify results and prevent invalid scores. The live release game-data and wallet services use our Node.js API and PostgreSQL database. Legacy game records may remain in Firebase/Firestore from earlier versions.</p>
-    <p>Daily and global rankings are visible to other players, including guests. Leaderboard responses may contain your game account identifier, display name, avatar, game results, solve times, streaks and other ranking statistics. They do not publish your login credentials, payment credentials or private wallet balance. Please choose a display name that does not unnecessarily reveal personal information.</p>
-
-    <h2>4. Purchases, Fish Treats and rewards</h2>
-    <p>Google Play Billing processes real-money purchases. We process the product identifier, purchase verification token, account binding, purchase status, transaction timestamps and entitlement or credited Treat information to deliver purchases, restore eligible ownership, prevent duplicate credit, handle refunds or revocations, and reconcile the secure wallet. The game backend stores purchase-token hashes and verification records, reward and spending operations, balances, and records of verified ad rewards. Google handles payment at checkout; we do not receive your full payment card details.</p>
-
-    <h2>5. Advertising</h2>
-    <p>The Android game uses <strong>Google AdMob (Google Mobile Ads SDK)</strong>, including banner advertising where applicable and optional rewarded video or rewarded interstitial ads. Google may collect or share IP addresses (which may be used to infer approximate location), device and account-related identifiers such as the Android advertising ID and app-set ID, application and ad interactions, and diagnostic or performance information for advertising, measurement, analytics and fraud prevention. Ad personalization depends on applicable settings, consent and Google's services. The app itself does not request GPS location through a location permission.</p>
-    <p>When you request a signed-in Fish Treat reward, the app can attach a hashed game-account binding to the advertisement so our server can verify the reward callback and credit the correct account only once. Rewarded gameplay actions and other eligible ads may be available without a connected wallet. The Cozy Cat Pack removes eligible banner ads; optional rewarded ads and other app services may still operate. You can manage advertising identifiers and related preferences using your Android privacy settings and <a href="https://myadcenter.google.com/">Google My Ad Center</a>, where available.</p>
-    <p>For details of Google's ad SDK data practices, see <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads data disclosures</a> and <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
-
-    <h2>6. Analytics, crash reports and security</h2>
-    <p>Purrcels uses Firebase Analytics to understand gameplay and improve the experience, including level starts and completions, difficulties, mistakes, hints, streaks, offer views, purchase or restore events, and integrity outcomes. Firebase Crashlytics helps diagnose crashes and non-fatal errors. These services may process app or device identifiers, device and operating-system information, app version, usage and diagnostic information, error reports, stack traces, breadcrumbs and game context. Where configured, an authenticated game UID may be associated with analytics or crash reports for troubleshooting. These diagnostic services are separate from the public leaderboard.</p>
-    <p>Firebase App Check and Google Play Integrity help confirm legitimate app requests and detect abuse. The app and server process authentication and integrity tokens, app version, device/app recognition and licensing verdicts, and verification status. Our API and infrastructure may also process network and request metadata, errors and security logs to operate the service, limit abuse and investigate incidents.</p>
-    <p>See <a href="https://firebase.google.com/support/privacy">Firebase privacy and security information</a> and <a href="https://firebase.google.com/docs/android/play-data-disclosure">Firebase Android SDK data disclosures</a>.</p>
-
-    <h2>7. Reminders and optional notifications</h2>
-    <p>Daily reminders can be scheduled on your device. If you enable Game news and shop offers for a connected account, Firebase Cloud Messaging and the game server process a device notification token, its account binding, registration or delivery information and notification opens. Studio can send messages to eligible opted-in players, including offers based on existing Cozy Pack ownership, and measure whether purchases follow a notification open. You can turn offers or reminders off using the app's notification settings or disable notifications in Android settings. Turning off offers stops their eligibility for future sends, but previously collected delivery records may remain as described below.</p>
-
-    <h2>8. Studio, support and moderation</h2>
-    <p>Purrcels Studio is restricted to authorized operators. Operator sign-in uses a password hash and a hashed session token; the browser receives a secure session cookie. Studio reads game results, aggregate operational metrics and stored review notes. Authorized superadmins can inspect account identifiers, profiles, progress, rankings, wallet operations, purchase or reward records, integrity status and limited Firebase account metadata (such as sign-in dates, linked providers and disabled status). Operational reviews, suspensions and reinstatements may be recorded with their reason, time and operator. Exported reports may be stored on authorized operators' devices. We use this information for support, safety, fraud investigation, service operation and administration.</p>
-    <p>When you contact support, we receive the email address and information you choose to provide, and may associate the correspondence with your game account or transaction to investigate and respond. Please do not send passwords, authentication tokens, full card details or unnecessary personal information.</p>
-
-    <h2>9. Who receives information and how it is protected</h2>
-    <p>Information may be processed by authorized Purrcels staff and the providers that operate our services, including Google Play, Google Play Games, Firebase, Google AdMob and hosting infrastructure. Public leaderboard information is shared with other players as explained above. Information may also be disclosed when necessary to investigate fraud, protect the service or users, or comply with applicable legal obligations. Providers may process information in the locations where their services operate; their own privacy notices explain their processing.</p>
-    <p>We use HTTPS for game API transport, authenticated and account-scoped access to private game and wallet data, server-side verification, restricted Studio roles and protected backups to reduce unauthorized access. No online service can guarantee absolute security.</p>
-
-    <h2 id="retention">10. Retention</h2>
-    <p>We retain connected account and gameplay records while needed to provide the game, synchronize progress, maintain ownership and resolve support requests. We may retain records needed to verify transactions, prevent fraud, enforce integrity and moderation, resolve disputes, meet accounting or legal obligations, or maintain security. Backup copies may contain earlier records until they are rotated or removed under our backup procedures. Third-party services have their own retention settings and policies. Local game data remains on your device until removed, and eligible Android backups may persist separately.</p>
-
-    <h2 id="account-deletion">11. Request account and data deletion</h2>
-    <p>You can request deletion of your <strong>Purrcels: Cat Logic Puzzle</strong> account and its associated data through the developer's support contact:</p>
-    <p><a href="mailto:dev.labs036@gmail.com?subject=Purrcels%20account%20deletion%20request"><strong>Request account deletion by email</strong></a></p>
-    <ol>
-      <li>Email <a href="mailto:dev.labs036@gmail.com">dev.labs036@gmail.com</a> with the subject <strong>Purrcels account deletion request</strong>. Include your in-game display name and enough information for support to identify the correct account. If you have a connected Google account, identify the relevant game profile; do not send your password or purchase token.</li>
-      <li>Support will contact you to verify ownership and clarify the requested account or data before processing the request. We will explain any necessary retention and the status of the request.</li>
-      <li>An account deletion request covers the connected game profile, associated saved progress, settings, ranking and achievement records, notification registration and other account-linked data, subject to legitimate retention necessary for fraud prevention, security, payment reconciliation, disputes or legal obligations. Deleting an account can affect access to account-linked items and progress. Purchase records required for refunds or accounting and Google Play's own transaction history may remain separately.</li>
-    </ol>
-    <p>This is a support-assisted request, not instant automated deletion. Disconnecting Google Play Games, revoking Google account access, uninstalling the app or clearing Android storage does <strong>not</strong> by itself delete records from our game server. To remove local data, use your Android app storage settings; to manage Google account permissions, visit <a href="https://myaccount.google.com/permissions">Google Account permissions</a>. If you want connected server data removed as well, use the request above.</p>
-
-    <h2>12. Your choices and rights</h2>
-    <p>Connecting a cloud account, purchasing items and watching optional rewarded ads are voluntary. You can manage game preferences, notification settings and Google account permissions. Depending on where you live, you may have rights to access, correct or request deletion of personal information, object to or restrict certain processing, or raise a complaint. Contact the privacy email above to exercise applicable rights. We may need to verify your identity to protect account data. If you are not old enough to agree to these services independently under applicable law, a parent or guardian should help manage sign-in, purchases and privacy choices.</p>
-
-    <h2>13. Changes and contact</h2>
-    <p>We update this policy when our practices change and revise the date above. For privacy questions, requests or concerns, email <a href="mailto:dev.labs036@gmail.com">dev.labs036@gmail.com</a>. See also our <a href="terms.html">Terms &amp; Conditions</a>.</p>
-  </main>
-  <footer class="site-footer wrap">
-    <a class="brand" href="./">Purrcels</a>
-    <nav aria-label="Legal">
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms &amp; Conditions</a>
-      <a href="privacy.html#account-deletion">Account deletion</a>
-    </nav>
-  </footer>
+<p>This page has moved to <a href="https://purrcels.devinnovations.co.in/privacy/">Privacy Policy</a>.</p>
+<p><a href="https://purrcels.devinnovations.co.in/privacy/#account-deletion">Request account deletion</a>.</p>
 </body>
 </html>
