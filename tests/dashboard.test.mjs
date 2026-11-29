@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {readSnapshot, readQueuePage, selectPeriod, metrics, resultsCsv, filterResults, formatTime, DAY, cleanReview} from '../dashboard/model.js';
+import {readSnapshot, readQueuePage, selectPeriod, metrics, resultsCsv, filterResults, formatTime, formatPlayTime, sortResultsBySolveTime, DAY, cleanReview} from '../dashboard/model.js';
 import {request} from '../dashboard/session.js';
 import {details, overview, resultsPanel} from '../dashboard/views.js';
 import {dataSources} from '../dashboard/resources.js';
@@ -130,8 +130,8 @@ test('one finish duration and timestamp reach results, review details, medians a
   const dataset=readSnapshot(raw([row,legacy]));
   const model=dataset.rows[0];
   assert.equal(metrics(dataset.rows).medianPlayMs,3247);
-  assert.match(resultsPanel(dataset.rows,{page:0,reviews:{}},false),/00:03\.247/);
-  assert.match(details(model),/00:03\.247/);assert.match(details(model),/Ranked server time<\/dt><dd>00:06/);
+  assert.match(resultsPanel(dataset.rows,{page:0,reviews:{}},false),/00:03\.24(?!\d)/);
+  assert.match(details(model),/00:03\.24(?!\d)/);assert.match(details(model),/Ranked server time<\/dt><dd>00:06/);
   assert.match(resultsPanel([dataset.rows[1]],{page:0,reviews:{}},false),/00:08<small class="time-source">Server time/);
   const note={state:'flagged',note:'Review',revision:1,updatedAt:at};
   const queued=readQueuePage({asOf:at,total:1,flagged:1,attempts:[row],reviews:{[row.id]:note}});
@@ -140,4 +140,42 @@ test('one finish duration and timestamp reach results, review details, medians a
   assert.ok(csv.includes('"play_time_ms"') && csv.includes('"3247"') && csv.includes(finished));
   assert.throws(()=>readSnapshot(raw([{...row,playTimeMs:null}])));
   assert.equal(readSnapshot(raw([{...row,playTimeMs:0}])).rows[0].playTimeMs,0);
+});
+
+test('solve labels truncate to two decimal digits without modifying the underlying millisecond value', () => {
+  for (const [ms, expected] of [[0,'00:00.00'],[9,'00:00.00'],[10,'00:00.01'],[3653,'00:03.65'],
+    [3751,'00:03.75'],[3985,'00:03.98'],[59999,'00:59.99'],[60000,'01:00.00'],[3600123,'1:00:00.12']]) {
+    assert.equal(formatPlayTime(ms),expected);
+  }
+  assert.equal(formatPlayTime(null),'—');
+});
+test('Game results order uses exact times across pages, handles legacy and missing times, and preserves chronological overview/review data', () => {
+  const captured=(id,relative,ms)=>{
+    const a=attempt(id,relative,20);
+    return {...a,playTimeMs:ms,playerFinishedAt:new Date(Date.parse(a.startedAt)+ms).toISOString()};
+  };
+  const faster=captured(1,-240000,3651);
+  const slower=captured(2,-120000,3659); // Both display 00:03.65; fastest still comes first.
+  const legacy=attempt(3,-160000,3);
+  const open=attempt(4,-100000,null);
+  const expired=attempt(5,-2*DAY,null);
+  const other=Array.from({length:12},(_,i)=>captured(i+6,-300000-i*10000,4000+i*500));
+  const dataset=readSnapshot(raw([slower,open,expired,...other,faster,legacy]));
+  const chronological=dataset.rows.map(row=>row.id);
+  const filtered=filterResults(dataset.rows,{outcome:'all',difficulty:'all',review:'all',search:''},{});
+  const sorted=sortResultsBySolveTime(filtered);
+  assert.deepEqual(sorted.slice(0,3).map(r=>r.id),[legacy.id,faster.id,slower.id]);
+  assert.deepEqual(sorted.slice(-2).map(r=>r.id),[open.id,expired.id]);
+  assert.equal(formatPlayTime(sorted[1].playTimeMs),formatPlayTime(sorted[2].playTimeMs));
+  assert.deepEqual(dataset.rows.map(r=>r.id),chronological);
+  const page1=resultsPanel(sorted,{page:1,reviews:{}},false);
+  const page2=resultsPanel(sorted,{page:2,reviews:{}},false);
+  assert.match(page1,/Fastest solve first/);
+  assert.match(page1,/aria-sort="ascending"/);
+  assert.ok(page1.indexOf(faster.id)<page1.indexOf(slower.id));
+  assert.ok(!page1.includes(open.id) && page2.includes(open.id));
+  assert.doesNotMatch(resultsPanel(dataset.rows,{page:1,reviews:{}},true),/Fastest solve first|aria-sort="ascending"/);
+  assert.doesNotMatch(overview(dataset,selectPeriod(dataset,7),{reviews:{},days:7}),/Fastest solve first|aria-sort="ascending"/);
+  assert.ok(resultsCsv(sorted,{}).includes('"3651"'));
+  assert.ok(resultsCsv(sorted,{}).includes('"3659"'));
 });

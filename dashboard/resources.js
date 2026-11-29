@@ -1,5 +1,5 @@
 import {icon} from './icons.js?v=4';
-import {heading, num, escapeText} from './views.js?v=7';
+import {heading, num, escapeText} from './views.js?v=8';
 import {localDateTime, zoneLabel} from './time.js?v=7';
 
 export function dataSources(dataset, inventory, username) {
