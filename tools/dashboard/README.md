@@ -40,3 +40,5 @@ Choose **Ban player** on the player record to suspend online access for 24 hours
 Superadmins can open **Administration → Notifications** or start from **Players → Send notification**. Choose one player, all opted-in players, or opted-in players without the Cozy Cat Pack. A preview shows the eligible accounts and devices before the send is queued. The destination opens Daily Bento or the Fish Treat Shop.
 
 Send history reports device acceptance, failures, unique recorded opens and verified buyers within seven days of a recorded open. A purchase may follow more than one campaign. The shop table lists active and revoked purchases by product over the last 28 days. Device registration requires the game update that adds **Game news and shop offers**. Server activation is documented in the game repository’s `backend/STUDIO.md`.
+
+Snapshots include captured play milliseconds and the device finish instant when migration 008 is present. Older rows retain their server interval.

@@ -289,3 +289,27 @@ noscript p {position:fixed; bottom:12px; inset-inline:12px; text-align:center; b
 #push-history details summary {cursor:pointer;white-space:normal;max-width:28ch}
 #push-history details p {max-width:38ch;white-space:normal}
 #push-error:empty {display:none}
+
+/* Keep one native chooser and reserve a consistent hit area for its arrow. */
+.select-wrap select,.admin-tools select,.admin-history-label select,.moderation-form select,.push-fields select {
+  appearance:none;min-height:44px;min-width:0;max-width:100%;padding-right:36px;
+  color:var(--ink);text-overflow:ellipsis;cursor:pointer;
+  background-image:url("./chevron-down.svg");
+  background-position:right 12px center;background-repeat:no-repeat
+}
+.select-wrap>svg:first-child{width:15px;left:11px;right:auto}
+select:focus-visible,.player-picker summary:focus-visible,.picker-more:focus-visible {outline:2px solid var(--berry);outline-offset:2px}
+select:disabled {cursor:default;opacity:.65}
+.push-fields {grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));align-items:start}
+.push-fields>* {min-width:0}
+.push-fields select {font-size:13px;font-weight:650}
+.player-picker {display:grid;align-content:start;gap:6px}
+.player-picker[hidden],.picker-more[hidden] {display:none}
+.player-picker summary,.picker-more {color:var(--berry);font-size:12px;font-weight:650;cursor:pointer}
+.player-picker details input {margin-top:5px}
+.player-picker [role=status]:empty {display:none}
+.picker-more {border:0;background:none;padding:2px 0;justify-self:start;text-decoration:underline}
+.time-source {display:block;font-size:11px;color:var(--muted);white-space:nowrap}
+@media (forced-colors:active) {
+  .select-wrap select,.admin-tools select,.admin-history-label select,.moderation-form select,.push-fields select {appearance:auto;background-image:none}
+}

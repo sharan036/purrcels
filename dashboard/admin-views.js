@@ -1,10 +1,12 @@
-import {escapeText as e,num} from './views.js?v=4';
+import {escapeText as e,num} from './views.js?v=7';
 import {icon} from './icons.js?v=4';
-import {MODES} from './model.js?v=4';
-import {localDateTime as when, zoneLabel} from './time.js?v=4';
+import {MODES,formatPlayTime} from './model.js?v=7';
+import {localDateTime as when, zoneLabel} from './time.js?v=7';
 const displayName=u=>u.name||u.profile?.display_name||u.identity?.name||'Player';
 function valueText(key,value) {
   if(value==null||value==='') return '—';
+  if(key==='play_time_ms') return formatPlayTime(value);
+  if(key==='player_finished_at' || key==='verified_at') return when(value,true);
   if(key.endsWith('_at')||['lastSignIn','lastRefresh','createdAt','expiresAt'].includes(key)) return when(value);
   if(typeof value==='boolean') return value?'Yes':'No';
   if(Array.isArray(value)) return value.join(', ')||'None recorded';
@@ -21,7 +23,7 @@ const labels={
   device_recognition_verdict:'Device recognition',app_licensing_verdict:'Licensing verdict',version_code:'Version code',reason:'Reason',
   checked_at:'Checked',puzzle_id:'Puzzle',mode:'Mode',grid_size:'Grid',best_time_seconds:'Best time (s)',mistakes_used:'Mistakes',stars:'Stars',
   completed:'Completed',completed_at:'Completed at',attempt_key:'Attempt',difficulty:'Difficulty',started_at:'Started',expires_at:'Expires',
-  time_seconds:'Time (s)',review_state:'Review',date_key:'Date',kind:'Operation',purpose:'Purpose',amount:'Treat amount',
+  play_time_ms:'Solve time',player_finished_at:'Player finished on device',verified_at:'Verified at',time_seconds:'Ranked time (s)',review_state:'Review',date_key:'Date',kind:'Operation',purpose:'Purpose',amount:'Treat amount',
   credited_to_wallet:'Credited',settled_debt:'Debt settled',balance_after:'Balance after',purchase_type:'Type',status:'Status',
   credited_treats:'Treats',consumption_complete:'Consumed',revoked_at:'Revoked',credited_at:'Ad reward credited',action:'Action',actor:'Operator',
   lastSignIn:'Last sign-in',lastRefresh:'Last token refresh',createdAt:'Account created',providers:'Linked providers',disabled:'Firebase disabled'
@@ -89,7 +91,7 @@ export function detailView(data,identity) {
     '<header class="admin-profile-head"><div><h1 id="admin-player-name">'+e(displayName(data))+'</h1><p class="admin-uid">'+e(data.uid)+'</p></div><div class="admin-form-actions">'+stateTag(m.active)+(m.active?'':btn('notify-player','Send notification'))+btn('refresh-player','Refresh player')+'</div></header>'+
     '<div class="admin-metrics">'+[['Ranked attempts',c.starts],['Verified solves',c.verified],['Synced puzzles',c.progress],['Ranked bests',c.bests]].map(([k,v])=>'<article class="card admin-metric"><div><span>'+k+'</span><strong>'+num(v)+'</strong></div></article>').join('')+'</div>'+
     '<div class="admin-detail-grid">'+facts('Game profile',data.profile,'No synced game profile.')+card('Firebase sign-in','<div id="admin-identity" aria-live="polite">'+identityView(identity)+'</div>')+
-    card('Game activity',pairs({'Last ranked start':when(c.lastRanked),'Fastest verified solve':c.fastest==null?null:num(c.fastest)+' s','Recorded purchases':c.purchases,'Rewarded ads credited':c.ads}))+
+    card('Game activity',pairs({'Last ranked start':when(c.lastRanked),'Fastest solve time':formatPlayTime(c.fastestPlayMs),'Fastest ranked server time':c.fastest==null?null:num(c.fastest)+' s','Recorded purchases':c.purchases,'Rewarded ads credited':c.ads}))+
     facts('Fish Treat wallet',data.wallet,'No wallet initialized.')+facts('Cozy Cat Pack',data.entitlement,'No entitlement recorded.')+
     facts('Latest Play Integrity check',data.integrity,'No integrity check recorded.')+
     card('Online game access','<div class="admin-access">'+stateTag(m.active)+(m.revision?'<p>'+e(m.reason)+'</p><p class="admin-muted">'+e(m.actor)+' · '+e(when(m.createdAt))+(m.expiresAt?' · Ends '+e(when(m.expiresAt)):'')+'</p>':'')+

@@ -1,6 +1,6 @@
 import {icon} from './icons.js?v=4';
-import {heading, num, escapeText} from './views.js?v=4';
-import {localDateTime, zoneLabel} from './time.js?v=4';
+import {heading, num, escapeText} from './views.js?v=7';
+import {localDateTime, zoneLabel} from './time.js?v=7';
 
 export function dataSources(dataset, inventory, username) {
   const counts = [['Player profiles',inventory?.profiles],['Synced puzzle records',inventory?.progress],['Ranked personal bests',inventory?.bests]];

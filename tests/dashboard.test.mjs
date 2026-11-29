@@ -23,7 +23,7 @@ const equalData = raw([attempt(1,-500_000,11),attempt(2,-450_000,23),attempt(3,-
 test('counts verified attempts, includes outstanding attempts in the denominator and uses server times', () => {
   const d=readSnapshot(equalData);
   assert.deepEqual(d.rows.map(r=>r.outcome),['open','verified','verified','expired']);
-  assert.deepEqual(metrics(d.rows),{attempts:4,verified:2,rate:50,median:17,modes:{campaign:2,daily:0,tower:0}});
+  assert.deepEqual(metrics(d.rows),{attempts:4,verified:2,rate:50,median:17,medianPlayMs:null,modes:{campaign:2,daily:0,tower:0}});
   assert.equal(formatTime(null),'—');
   assert.equal(formatTime(3600),'1:00:00');
 });
@@ -120,4 +120,24 @@ test('historical reviews remain actionable on later server pages and export thei
   assert.match(resultsCsv(page.rows,page.reviews),/"flagged","Check timing","operator","2026-11-25T12:00:00Z"/);
   assert.equal(page.asOf,payload.asOf);
   assert.throws(()=>readQueuePage({...payload,reviews:{}}));
+});
+
+test('one finish duration and timestamp reach results, review details, medians and exports',()=>{
+  const verified=attempt(9,-25000,6);
+  const finished=new Date(Date.parse(verified.startedAt)+3247).toISOString();
+  const row={...verified,playTimeMs:3247,playerFinishedAt:finished};
+  const legacy=attempt(10,-35000,8);
+  const dataset=readSnapshot(raw([row,legacy]));
+  const model=dataset.rows[0];
+  assert.equal(metrics(dataset.rows).medianPlayMs,3247);
+  assert.match(resultsPanel(dataset.rows,{page:0,reviews:{}},false),/00:03\.247/);
+  assert.match(details(model),/00:03\.247/);assert.match(details(model),/Ranked server time<\/dt><dd>00:06/);
+  assert.match(resultsPanel([dataset.rows[1]],{page:0,reviews:{}},false),/00:08<small class="time-source">Server time/);
+  const note={state:'flagged',note:'Review',revision:1,updatedAt:at};
+  const queued=readQueuePage({asOf:at,total:1,flagged:1,attempts:[row],reviews:{[row.id]:note}});
+  assert.equal(queued.rows[0].playTimeMs,3247);
+  const csv=resultsCsv([model],{});
+  assert.ok(csv.includes('"play_time_ms"') && csv.includes('"3247"') && csv.includes(finished));
+  assert.throws(()=>readSnapshot(raw([{...row,playTimeMs:null}])));
+  assert.equal(readSnapshot(raw([{...row,playTimeMs:0}])).rows[0].playTimeMs,0);
 });

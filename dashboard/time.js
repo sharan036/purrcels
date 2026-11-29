@@ -28,11 +28,12 @@ export function localDateKey(at) {
   return [date.getFullYear(), twoDigits(date.getMonth() + 1), twoDigits(date.getDate())].join('-');
 }
 
-export function localDateTime(at) {
+export function localDateTime(at, precise = false) {
   if (at == null || at === '') return '—';
   const date = new Date(at);
   if (!Number.isFinite(date.getTime())) return '—';
-  return localDateKey(date) + ' ' + twoDigits(date.getHours()) + ':' + twoDigits(date.getMinutes()) + ' ' + zoneLabel(date);
+  return localDateKey(date) + ' ' + twoDigits(date.getHours()) + ':' + twoDigits(date.getMinutes()) +
+    (precise ? ':' + twoDigits(date.getSeconds()) + '.' + String(date.getMilliseconds()).padStart(3,'0') : '') + ' ' + zoneLabel(date);
 }
 
 export function localISO(at) {
