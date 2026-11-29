@@ -21,6 +21,6 @@ The [operator guide](./tools/dashboard/README.md) covers account setup, live dat
 3. Under **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, the default branch, and **/(root)**.
 4. Use the URL displayed by GitHub after the deployment succeeds. Check the home, privacy, and terms pages.
 
-The Privacy Policy and Terms cover the website only. Before using a Privacy Policy in Play Console, publish an app-specific policy that identifies the publisher and privacy contact and accurately describes the Android app, its SDKs, data handling, retention, and deletion. Add store links only after confirming the actual Purrcels listing.
+The [Privacy Policy](./privacy.html) and [Terms & Conditions](./terms.html) cover the website, Android application and supporting game services. The [account deletion request section](./privacy.html#account-deletion) provides a public support-assisted request pathway. Before confirming final Play Data Safety compliance, verify the in-app deletion request entry point, the operator's actual verified deletion workflow and retention practices, SDK configuration/consent, contact mailbox and current Play Console declarations. Updating the notice does not implement account deletion in the game or backend. Add store links only after confirming the actual Purrcels listing.
 
 Design direction adapts the linked [Liquid Glass guidance](https://github.com/affaan-m/ECC/blob/main/skills/liquid-glass-design/SKILL.md) to HTML and CSS. The puzzle experience uses Purrcels artwork and boards.
