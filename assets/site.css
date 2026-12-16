@@ -1,7 +1,298 @@
-:root{color-scheme:light;--ink:#421631;--muted:#624e5e;--accent:#5e2149;--cream:#fff7ec;--line:#e7d4df;--panel:#fff9f5;--ring:#672553;--shadow:0 24px 70px #52304e25;--round:28px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:0;background:var(--cream);color:var(--ink);font:16px/1.58 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body::before{content:"";position:absolute;top:0;left:0;width:100%;height:820px;background:linear-gradient(to bottom,transparent 54%,var(--cream) 99%),url("hero.webp") center top/cover no-repeat;pointer-events:none;z-index:-1}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}img{display:block;max-width:100%;object-fit:contain}.wrap{width:min(100% - 44px,1136px);margin-inline:auto}.glass{background:#fffbf4e8;border:1px solid #fff;box-shadow:var(--shadow)}@supports (backdrop-filter:blur(12px)){.glass{background:#fffbf4ba;backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%)}}:focus-visible{outline:3px solid var(--ring);outline-offset:3px}.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.skip:focus{position:fixed;z-index:5;top:8px;left:8px;background:#fff;padding:10px;border-radius:8px}.site-header{padding-top:24px}.nav{min-height:68px;padding:8px 12px 8px 18px;border-radius:999px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 8px 36px #6b477416}.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:1.21rem;font-weight:850;letter-spacing:-.055em;min-height:44px;white-space:nowrap}.brand img{width:36px;height:28px}.nav-links,.hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.nav-links>a:not(.button){text-decoration:none;font-size:.92rem;font-weight:650;display:grid;align-items:center;min-height:44px}.button{display:inline-flex;justify-content:center;align-items:center;gap:.6em;min-height:46px;padding:0 19px;text-decoration:none;border:1px solid transparent;border-radius:999px;font-weight:760;transition:transform .18s,background-color .18s;white-space:nowrap}.button:hover{transform:translateY(-2px)}.primary{background:linear-gradient(150deg,#743352,#4c173b 80%);color:#fff;box-shadow:inset 0 1px #fff2,0 6px 16px #63264628}.secondary{background:#fffbf2a8;border-color:#6b3a5a36}.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,480px);gap:52px;align-items:center;padding:64px 14px 84px}.hero-copy{padding-left:7px}.eyebrow{margin:0;color:#6a3455;font-weight:800;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase}.badge{display:inline-flex;align-items:center;gap:8px;background:#fdf4e7ab;border:1px solid #fff6eb;border-radius:999px;padding:7px 12px;letter-spacing:.105em}.badge span{font-size:1.08rem}.hero h1{font-size:clamp(2.4rem,4.6vw,4.4rem);letter-spacing:-.072em;line-height:1.01;margin:20px 0 18px;font-weight:850}.wordmark{max-width:min(99%,410px);height:auto;margin:0 0 21px}.intro,.section-intro{font-size:1.11rem;color:var(--muted);max-width:440px;margin:0 0 24px}.hero-actions{gap:10px}.micro{font-size:.84rem;color:var(--muted);margin:16px 0 0}.dot{display:inline-block;width:8px;height:8px;background:#3b856c;border-radius:50%;margin-right:5px}.game{border-radius:var(--round);padding:19px;scroll-margin-top:18px}.game-top,.game-controls,.game-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.game h2{margin:2px 0 0;font-size:1.43rem;letter-spacing:-.035em;line-height:1.12}.progress{border-radius:30px;background:#f1e4f0;color:#552342;padding:5px 11px;font-size:.81rem;font-weight:800;white-space:nowrap}.board{margin:14px 0 13px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.cell{aspect-ratio:1;position:relative;display:grid;place-items:center;border:1px solid #60295229;border-radius:11px;padding:0;background:var(--tile);color:#42233c;transition:filter .17s,box-shadow .17s}.cell:hover{filter:brightness(.95)}.cell[data-region="0"]{--tile:#b9dfcf}.cell[data-region="1"]{--tile:#dfc6eb}.cell[data-region="2"]{--tile:#f8dfa1}.cell[data-region="3"]{--tile:#f6c3b3}.cell[data-region="4"]{--tile:#c5dfef}.cell[data-conflict="true"]{box-shadow:inset 0 0 0 3px #a03649}.cell[data-hint="true"]{box-shadow:inset 0 0 0 3px #24624b}.cell .region{position:absolute;top:2px;left:5px;font-size:.65rem;font-weight:850;color:#492e46}.cell img{width:70%;height:70%;max-height:58px}.cell .mark{font-size:1.7rem;font-weight:450;line-height:1}.game-controls button,.game-bottom button{border:0;background:transparent;border-radius:20px;min-height:44px;padding:2px 10px;font-weight:750;font-size:.88rem;white-space:nowrap}.game-controls button:hover,.game-bottom button:hover{background:#e7d5e1}.tools,.game-actions{display:flex;gap:2px;align-items:center}.tools{padding:2px;border-radius:999px;background:#eee1ec}.tools button{display:flex;align-items:center;gap:4px}.tools button[aria-pressed="true"]{background:#fffaf4;box-shadow:0 1px 6px #55334530}.tools button img{width:20px}.tools button span{font-size:1.18em}.game-status{min-height:2.6em;font-size:.87rem;color:#51414d;margin:10px 2px 0}.game-bottom{border-top:1px solid var(--line);padding-top:4px;font-size:.83rem;color:var(--muted)}.game-bottom button{color:var(--accent)}.rules,.questions{padding:28px 20px 56px;scroll-margin-top:20px}.rules h2,.questions h2,.legal h1{font-size:clamp(2rem,4.7vw,3.2rem);letter-spacing:-.055em;line-height:1.08;margin:8px 0 12px}.section-intro{max-width:640px}.rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.rule-grid article{padding:20px;background:#fffaf3;border:1px solid var(--line);border-radius:22px}.rule-icon{display:inline-grid;place-items:center;border-radius:12px;width:40px;height:40px;font-weight:850;font-size:1.23rem}.mint{background:#cbe8dc}.lilac{background:#ead8f2}.peach{background:#f7dac9}.rule-grid h3{margin:12px 0 4px;font-size:1.08rem}.rule-grid p,.questions p{margin:0;color:var(--muted)}.questions{max-width:820px}.questions details{padding:0 16px;background:#fffaf4;border:1px solid var(--line);border-radius:16px;margin:8px 0}.questions summary{cursor:pointer;font-weight:730;padding:12px 0}.questions p{padding:0 0 14px}.site-footer{border-top:1px solid var(--line);padding:24px 3px 30px;display:flex;justify-content:space-between;align-items:center;gap:8px 19px;flex-wrap:wrap;color:var(--muted)}.site-footer p{margin:0;font-size:.86rem}.site-footer nav{display:flex;flex-wrap:wrap;gap:4px 15px}.site-footer nav a{font-size:.87rem;font-weight:650;min-height:44px;display:flex;align-items:center;text-underline-offset:4px}.legal{max-width:805px;margin:42px auto 60px;border:1px solid var(--line);border-radius:var(--round);background:#fffaf4;padding:clamp(19px,5vw,53px)}.legal h2{margin:26px 0 6px;font-size:1.28rem}.legal p,.legal li{color:var(--muted)}.legal p{margin:8px 0 13px}.legal a{text-underline-offset:4px;font-weight:700}
-@media(max-width:930px){.hero{gap:25px;grid-template-columns:minmax(0,1fr) minmax(360px,440px);padding-inline:3px}.hero-copy{padding-left:0}}
-@media(max-width:740px){.hero{grid-template-columns:minmax(0,1fr);gap:33px;padding:49px 0 42px}.hero h1{font-size:clamp(2.75rem,8vw,4.4rem)}.wordmark{max-width:min(92%,365px)}.game{width:min(100%,500px);justify-self:center}.rule-grid{grid-template-columns:1fr}.rules,.questions{padding-inline:0}.site-header{padding-top:14px}.wrap{width:min(100% - 30px,1136px)}}
-@media(max-width:390px){.nav{padding-left:9px;padding-right:6px}.nav-links{gap:5px}.nav-links>a:not(.button){font-size:.78rem}.nav-play{padding-inline:10px;font-size:.79rem}.brand{font-size:1.05rem}.brand img{width:29px}.game{padding:12px}.board{gap:4px}.cell{border-radius:8px}.game-controls button,.game-bottom button{padding-inline:8px}.hero-actions .button{padding-inline:14px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-body{position:relative;isolation:isolate}
+@import url("sky-garden.css");
+
+:root {
+  --muted: #654d5d;
+  --wrap: 1120px;
+  --header: 82px;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 700 1rem/1.5 var(--copy) }
+h1, h2, h3, p { margin: 0 }
+h2, h3, .brand, .button, button, .progress, .nav-links, summary { font: 400 1rem/1.25 var(--display) }
+h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1 }
+h3 { font-size: 1.25rem }
+a { color: inherit; text-underline-offset: 4px }
+button, summary, a { touch-action: manipulation }
+button, summary { color: inherit; cursor: pointer }
+img, svg { display: block; max-width: 100%; object-fit: contain }
+svg { width: 20px; height: 20px; flex: none }
+:focus-visible { outline: 3px solid #1e4e8b; outline-offset: 4px }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.skip:focus { position: fixed; z-index: 4; top: 10px; left: 10px; background: white; padding: 12px; border-radius: 9px }
+.wrap { width: min(calc(100% - 64px), var(--wrap)); margin-inline: auto }
+
+/* The two floating navigation plates leave the garden visible. */
+.site-header { position: relative; z-index: 1; padding-top: 24px }
+.nav, .brand, .nav-links, .nav-links a, .button, .game-top, .game h2, .progress, .game-controls button, .game-bottom {
+  display: flex; align-items: center;
+}
+.nav, .game-top, .game-bottom { justify-content: space-between; gap: 10px }
+.brand, .nav-links a, .button { text-decoration: none }
+.brand { font-size: 1.4rem; gap: 8px; letter-spacing: -.025em }
+.nav .brand, .nav-links a, .button, .game-controls button {
+  background: var(--cream); border: 2px solid var(--ink); border-radius: 16px;
+  box-shadow: var(--depth); transition: transform .14s, box-shadow .14s, filter .14s;
+}
+.nav .brand { padding: 5px 17px 5px 8px; border-radius: 28px }
+.nav-links { gap: 12px }
+.button, .nav-links a { min-height: 46px; padding: 9px 19px; justify-content: center }
+.button { display: inline-flex; font-size: 1.09rem; padding: 12px 25px }
+.primary, .nav-links .primary { background: var(--orange) }
+.nav-play svg { margin-right: 6px }
+.nav-play > span[aria-hidden] { margin-left: 6px }
+.wide { margin-left: .23em }
+@media (hover: hover) {
+  .nav a:hover, .button:hover, .game-controls button:hover { filter: brightness(1.05); transform: translateY(-2px) }
+  .cell:hover { filter: brightness(1.1) }
+  summary:hover { color: #94361d }
+}
+.nav a:active, .button:active, .game-controls button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink) }
+
+/* The artwork is portrait. Use its sky and lower garden separately on wide screens. */
+.hero {
+  position: relative; isolation: isolate; margin-top: calc(-1 * var(--header)); overflow: hidden;
+  background: #f9f2e6 var(--garden) center top / cover no-repeat;
+}
+.hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none }
+.hero::before {
+  background: var(--garden) center 63% / cover no-repeat;
+  mask-image: linear-gradient(transparent 27%, #000 69%);
+}
+.hero::after { background: linear-gradient(#fffdf833, transparent 25%, transparent 82%, var(--paper)) }
+.hero-inner {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center;
+  justify-items: center; gap: 6%; max-width: 1040px;
+  padding-block: calc(var(--header) + clamp(24px, 5svh, 56px)) clamp(74px, 11svh, 130px);
+}
+.hero-copy { text-align: center; min-width: 0 }
+.hero-copy .crest { --size: clamp(135px, 19svh, 170px) }
+.garden-title { margin: 16px 0 27px }
+.tagline {
+  width: min(100%, 388px); margin-inline: auto; font-size: 1.06rem; line-height: 1.4;
+  padding: 12px 21px 14px; border-radius: 19px; background: #fffdf8ed;
+  box-shadow: 0 3px 0 #63344824;
+}
+.tagline p:first-child { font: 400 1.35rem/1.25 var(--display); margin-bottom: 5px }
+.download {
+  margin-top: 24px; font-size: 1.48rem; line-height: 1.15; background: var(--ink); color: white;
+  border-color: white; gap: 13px; text-align: left; border-radius: 19px; padding: 11px 25px;
+}
+.download small { display: block; font: 700 .8rem/1.2 var(--copy); letter-spacing: .035em }
+.download svg { width: 34px; height: 36px }
+.petals { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none }
+.petals i {
+  position: absolute; left: 4%; top: 11%; width: 11px; height: 18px; border-radius: 95% 10% 85% 20%;
+  background: linear-gradient(150deg, #fff8ef, #f89aac); transform: rotate(24deg);
+}
+.petals i:nth-child(2) { left: 28%; top: 6%; rotate: 56deg; animation-delay: -.8s }
+.petals i:nth-child(3) { left: 44%; top: 29%; rotate: 87deg; animation-delay: -.4s }
+.petals i:nth-child(4) { left: 51%; top: 2%; rotate: -30deg; animation-delay: -1.4s }
+.petals i:nth-child(5) { left: 89%; top: 34%; rotate: 70deg; animation-delay: -1s }
+.petals i:nth-child(6) { left: 95%; top: 17%; rotate: -20deg; animation-delay: -.3s }
+@keyframes drift { to { transform: translate(32px, 260px) rotate(295deg); opacity: 0 } }
+@keyframes arrive { from { transform: translateY(8px) scale(.93); opacity: .4 } }
+@media (prefers-reduced-motion: no-preference) {
+  .petals i { animation-name: drift; animation-duration: 4.8s; animation-timing-function: ease-in-out; animation-fill-mode: forwards }
+  .hero .crest { animation: arrive .45s ease-out }
+}
+
+/* A real five-by-five puzzle, with the same plum tray and patch colors as Android. */
+.game {
+  width: min(100%, clamp(354px, 100svh - 346px, 444px));
+  padding: 16px; border: 3px solid var(--ink); border-radius: 26px;
+  background: var(--cream); box-shadow: 0 7px 0 var(--ink), 0 20px 30px #44213d24;
+  scroll-margin-top: 14px;
+}
+.game h2 { gap: 9px; font-size: 1.21rem }
+.game h2 svg { width: 23px; height: 23px }
+.progress { gap: 6px; background: var(--gold); border: 2px solid var(--ink); padding: 5px 11px; border-radius: 99px; font-size: .9rem; white-space: nowrap }
+.board {
+  margin: 13px 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px;
+  padding: 5px; background: var(--ink); border-radius: 16px;
+}
+.cell {
+  aspect-ratio: 1; min-width: 0; position: relative; display: grid; place-items: center; border: 0;
+  border-radius: 10px; padding: 0; background: var(--tile); box-shadow: inset 0 3px #ffffff36, inset 0 -4px #3b1d3624;
+  transition: filter .12s, transform .12s;
+}
+.cell[data-region="0"] { --tile: var(--tile-mint) }
+.cell[data-region="1"] { --tile: var(--tile-purple) }
+.cell[data-region="2"] { --tile: var(--tile-gold) }
+.cell[data-region="3"] { --tile: var(--tile-orange) }
+.cell[data-region="4"] { --tile: var(--tile-pink) }
+.cell:active { transform: scale(.95) }
+.cell[data-conflict="true"]::after, .cell[data-hint="true"]::after {
+  content: ""; position: absolute; inset: 1px; border: 4px solid #9f0b37; border-radius: inherit;
+}
+.cell[data-hint="true"]::after { border-color: #195343; border-style: dashed }
+.cell:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; box-shadow: inset 0 0 0 3px white; z-index: 1 }
+.region { position: absolute; top: 5px; left: 6px; font: 700 .73rem/1 var(--copy) }
+.cell img { position: absolute; width: 73%; height: 73%; object-fit: contain }
+.cell .mark { font-size: 2.15rem; line-height: 1 }
+.game-controls { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: inherit }
+.game-controls button {
+  justify-content: center; gap: 4px; background: var(--paper); font-size: .92rem; padding: 6px 2px;
+  min-height: 44px; border-radius: 12px; box-shadow: 0 3px 0 var(--ink);
+}
+.game-controls button[aria-pressed=true] { background: var(--jade); box-shadow: inset 0 -3px #35213429, 0 1px 0 var(--ink); transform: translateY(2px) }
+.game-controls svg, #next svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.game-bottom { margin-top: 17px }
+.game-status { font-size: .9rem; line-height: 1.3; text-wrap: pretty }
+#next { min-height: 44px; padding: 8px 13px; border-radius: 13px; font-size: .94rem; white-space: nowrap; flex: none }
+#next svg { margin-left: 6px; width: 17px }
+.game[data-solved=true] .progress, .game[data-solved=true] #next { background: var(--jade) }
+.game[data-solved=true] .game-status { font-family: var(--display); font-weight: 400; color: #285845 }
+
+.rules, .worlds, .questions { text-align: center; padding-block: clamp(48px, 6vw, 82px); scroll-margin-top: 8px }
+.rules { padding-top: 30px }
+.eyebrow { color: #843c26; font-size: .85rem; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 8px }
+.rule-grid, .world-grid { display: grid; gap: 20px; margin: 32px auto; grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.rule-grid article { padding-inline: 14px }
+.rule-grid h3, .world h3 { margin: 18px 0 6px }
+.rule-grid p, .world p, .questions p { color: var(--muted); line-height: 1.45 }
+.example {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 114px; margin: 0 auto;
+  padding: 4px; border-radius: 14px; background: var(--ink); box-shadow: 0 3px var(--ink);
+}
+.example > * {
+  width: 100%; height: auto; aspect-ratio: 1; padding: 1px; border-radius: 6px; background-color: var(--cream);
+  display: grid; place-items: center; font: 400 1.38rem/1 var(--display);
+}
+.patch > :nth-child(-n+3), .lines > :nth-child(even), .lines img { background-color: var(--tile-purple) }
+.patch > :nth-child(n+4) { background-color: var(--tile-mint) }
+.patch > :nth-child(3n) { background-color: var(--tile-gold) }
+.corners > * { background-color: #fac2cd }
+.worlds { background: #fbf1df; border-block: 2px solid var(--cream) }
+.world-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: left; gap: 16px }
+.world { background: var(--paper); border: 2px solid var(--ink); border-radius: 21px; box-shadow: var(--depth); padding: 10px 10px 20px }
+.world img { width: 100%; height: auto; aspect-ratio: 1.42; object-fit: cover; border-radius: 13px; border: 1px solid var(--ink) }
+.tower img { object-position: 77% center }
+.ranks img { object-position: center 32% }
+.world h3, .world p { margin-inline: 7px }
+.world p { font-size: .94rem }
+.questions { max-width: 775px }
+.questions h2 { margin-bottom: 28px }
+.questions details { border: 2px solid var(--ink); border-radius: 16px; box-shadow: 0 3px var(--ink); text-align: left; padding-inline: 20px; margin: 14px 0 }
+.questions summary { list-style: none; padding: 16px 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 1.09rem }
+.questions summary::-webkit-details-marker { display: none }
+.questions summary::after { content: "+"; font-size: 1.4rem; line-height: 1 }
+.questions [open] summary::after { content: "−" }
+.questions p { padding: 0 0 18px }
+.site-footer, .site-footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 20px }
+.site-footer { border-top: 2px solid var(--ink); justify-content: space-between; padding: 22px 0 28px; gap: 15px }
+.site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .91rem }
+.site-footer a:hover, .legal a:hover { color: #933a16 }
+
+/* Keep the legal reading surface quiet and the account deletion link easy to find. */
+body:has(.legal) { background: linear-gradient(transparent, var(--paper) 880px), var(--garden) center top / max(540px, 100%) auto no-repeat, var(--paper) }
+.legal {
+  max-width: 830px; margin: 42px auto 60px; padding: clamp(18px, 5vw, 54px);
+  border: 2px solid var(--ink); border-radius: 24px; box-shadow: var(--depth); background: var(--paper);
+  font: 400 1rem/1.65 system-ui, sans-serif; overflow-wrap: anywhere;
+}
+.legal h1 { font: 400 clamp(2rem, 5vw, 3rem)/1.1 var(--display); margin-bottom: 16px }
+.legal h2 { margin: 30px 0 10px; font-size: 1.4rem; scroll-margin: 20px }
+.legal p, .legal li { margin: 8px 0 14px; color: #4e3c49 }
+.legal a { font-weight: 650; color: #793f58 }
+.legal :target { background: var(--gold); padding: 8px; border-radius: 9px }
+
+@media (max-width: 980px) {
+  .hero-inner { gap: 4% }
+  .wrap { width: min(calc(100% - 40px), var(--wrap)) }
+  .world-grid { grid-template-columns: repeat(2,minmax(0, 1fr)); max-width: 710px }
+  .rule-grid article { padding: 0 }
+  .game-controls button { font-size: .82rem }
+  .nav-links { gap: 8px }
+  .nav-links a { padding-inline: 14px }
+}
+@media (max-width: 760px) {
+  :root { --header: 66px }
+  .site-header { padding-top: 14px }
+  .nav-links a[href="#worlds"] { display: none }
+  .hero { background-position: center 34% }
+  .hero::before { display: none }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: calc(var(--header) + 26px) 72px }
+  .hero-copy .crest { --size: 118px }
+  .crest span { font-size: .68rem }
+  .garden-title { font-size: clamp(3.4rem, 15vw, 4.6rem); margin: 13px 0 17px }
+  .tagline { font-size: .96rem; padding: 10px 14px }
+  .tagline p:first-child { font-size: 1.14rem; margin-bottom: 3px }
+  .download { margin-top: 15px; padding: 8px 19px; font-size: 1.25rem }
+  .download small { font-size: .72rem }
+  .download svg { width: 28px; height: 30px }
+  .game { width: min(100%, clamp(290px, 100svh - 240px, 428px)); padding: 12px }
+  .rule-grid { max-width: 470px; grid-template-columns: 1fr; gap: 28px }
+  .rule-grid article { display: flex; align-items: center; gap: 19px; text-align: left }
+  .rule-grid h3 { margin-top: 0 }
+  .example { flex: none; width: 94px }
+  .site-footer, .site-footer nav { justify-content: center }
+}
+@media (max-width: 500px) {
+  .wrap { width: calc(100% - 28px) }
+  .nav .brand { font-size: 1.08rem; padding: 4px 10px 4px 5px; gap: 4px; min-height: 44px }
+  .nav .brand img { width: 31px; height: 28px }
+  .nav-links a, .nav-play { min-height: 44px; font-size: .86rem; padding: 8px 11px; border-radius: 14px }
+  .nav-play svg { width: 15px; margin-right: 4px }
+  .nav-links .wide { display: none }
+  .game h2 { font-size: 1.04rem; gap: 5px }
+  .game h2 svg { width: 19px }
+  .progress { padding: 4px 8px; font-size: .8rem }
+  .game-controls { gap: 6px }
+  .game-controls button { flex-direction: column; gap: 1px; font-size: .78rem; padding-block: 5px }
+  .game-controls button img, .game-controls button svg { height: 20px }
+  .game-status { font-size: .83rem }
+  #next { padding: 8px 11px; font-size: .85rem }
+  .cell { border-radius: 7px }
+  .region { top: 3px; left: 4px; font-size: .62rem }
+  .world-grid { gap: 16px 10px }
+  .world { padding: 6px 6px 14px; border-radius: 15px }
+  .world h3 { font-size: 1rem; margin: 12px 4px 5px }
+  .world p { font-size: .85rem; margin-inline: 4px }
+  .world img { aspect-ratio: 1.18; border-radius: 9px }
+  .rule-grid h3 { font-size: 1.09rem }
+  .rule-grid p, .questions p { font-size: .92rem }
+  .questions details { padding-inline: 14px }
+  .questions summary { font-size: 1rem }
+  .site-footer nav { gap: 2px 14px }
+}
+@media (max-width: 370px) {
+  .wrap { width: calc(100% - 20px) }
+  .nav, .nav-links { gap: 5px }
+  .nav-links a { font-size: .78rem; padding-inline: 8px }
+  .nav .brand { font-size: .98rem }
+  .game { padding: 10px }
+  .game .wide { display: none }
+  .board { gap: 2px; padding: 4px }
+  .example { width: 79px }
+  .world h3 { font-size: .91rem }
+}
+/* In phone landscape keep the board and all tools together after a jump to #puzzle. */
+@media (min-width: 500px) and (max-height: 560px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 32px }
+  .hero-copy { display: grid; justify-items: center }
+  .hero-copy .crest { --size: 96px }
+  .hero-copy .crest span { font-size: .64rem }
+  .garden-title { font-size: 3rem; margin: 10px 0 16px }
+  .download { margin-top: 14px }
+  .game {
+    width: min(100%, clamp(460px, 100svh + 186px, 648px)); display: grid;
+    grid-template-columns: minmax(0, 1fr) 202px; grid-template-rows: auto 1fr auto;
+    align-items: center; gap: 9px 14px; padding: 12px;
+  }
+  .board { grid-row: 1 / 4; margin: 0; gap: 2px; padding: 4px }
+  .game h2 { font-size: .9rem }
+  .game h2 svg, .progress img, .game .wide { display: none }
+  .game-top { gap: 3px }
+  .progress { font-size: .78rem; padding: 6px 8px }
+  .game-controls { grid-template-columns: repeat(2, 1fr) }
+  .tools { grid-column: 1/-1 }
+  .game-controls button { flex-direction: row; gap: 3px }
+  .game-bottom { flex-direction: column; margin: 0; align-items: stretch }
+  .game-status { font-size: .8rem; line-height: 1.2 }
+  .region { font-size: .6rem; top: 3px; left: 3px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important }
+}

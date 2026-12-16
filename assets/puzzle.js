@@ -40,6 +40,7 @@ if (typeof document !== 'undefined') {
     const bad = new Set(cats.filter(i => cats.some(j => conflicts(i, j, regions))));
     byId('progress').textContent = cats.length + ' / 5 cats';
     const solved = cats.length === N && !bad.size;
+    byId('puzzle').dataset.solved = String(solved);
     for (const [i, cell] of cells.entries()) {
       const item = states[i];
       const marker = cell.firstElementChild;
@@ -63,7 +64,7 @@ if (typeof document !== 'undefined') {
         ', patch ' + regionName[regions[i]] + ', ' + (item || 'empty') +
         (bad.has(i) ? ', conflicts with another cat' : ''));
     }
-    status.textContent = solved ? 'Puzzle solved! Every cat has its own space.' :
+    status.textContent = solved ? 'Purr-fect Clear! All five cats are home.' :
       message || (bad.size ? 'Some cats share a row, column, patch, or corner. Try moving one.' : 'Select a tile to use the current tool.');
   }
 
