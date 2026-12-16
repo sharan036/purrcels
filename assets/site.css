@@ -5,3 +5,35 @@
 @media(max-width:390px){.nav{padding-left:9px;padding-right:6px}.nav-links{gap:5px}.nav-links>a:not(.button){font-size:.78rem}.nav-play{padding-inline:10px;font-size:.79rem}.brand{font-size:1.05rem}.brand img{width:29px}.game{padding:12px}.board{gap:4px}.cell{border-radius:8px}.game-controls button,.game-bottom button{padding-inline:8px}.hero-actions .button{padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 body{position:relative;isolation:isolate}
+
+/* Sky Garden — adapted from the shipped Android game's visual language. */
+@font-face{font-family:Fredoka One;src:url("fredoka_one.ttf") format("truetype");font-display:swap;font-weight:400}
+:root{--ink:#3b1d36;--muted:#674f60;--accent:#a1390b;--cream:#fffdf8;--line:#d7bfae;--panel:#f6e5c9;--ring:#3b1d36;--shadow:0 5px 0 #3b1d36;--round:24px;--orange:#ff7a2f;--mint:#67b8a5;--gold:#fad75f;--lilac:#c497d6}
+body{background:var(--cream);font-family:system-ui,sans-serif}
+body::before{height:920px;background:linear-gradient(180deg,#fffdf84d 0%,#fffdf800 42%,#fffdf8 99%),url("v45_sky_garden.webp") center 45%/cover no-repeat}
+h1,h2,h3,.brand,.button,.game h2,.progress{font-family:Fredoka One,system-ui,sans-serif;font-weight:400;letter-spacing:normal}
+.glass,.legal{border:2px solid var(--ink);background:#fffdf8f5;box-shadow:var(--shadow);backdrop-filter:none}
+.nav{background:#f6e5c9;box-shadow:0 4px 0 var(--ink);border-radius:24px}
+.brand{font-size:1.35rem}
+.button{border:2px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 var(--ink);min-height:48px}
+.primary{background:var(--orange);color:var(--ink)}
+.primary:hover{background:#ff965a}.secondary{background:var(--gold);color:var(--ink)}
+.hero{gap:36px;padding-block:68px 74px}
+.hero-copy{background:#fffdf8f0;border:2px solid var(--ink);border-radius:28px;padding:clamp(20px,3vw,36px);box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(2.1rem,3.6vw,3.65rem);line-height:1.08;letter-spacing:normal;font-weight:400;margin-top:15px}
+.wordmark{width:min(100%,350px);margin-bottom:14px}
+.eyebrow{color:var(--ink);letter-spacing:.07em}.badge{background:var(--gold);border-color:var(--ink)}
+.hero-actions{margin-bottom:10px;gap:12px}
+.hero-copy>.secondary{font-size:.9rem}
+.game{background:#f6e5c9f5;padding:20px;box-shadow:0 7px 0 var(--ink)}
+.progress{background:var(--gold);border:1.5px solid var(--ink);color:var(--ink)}
+.board{gap:5px;background:var(--ink);padding:5px;border:2px solid var(--ink);border-radius:16px}
+.cell{border:1px solid var(--ink);border-radius:7px;box-shadow:inset 0 2px 0 #fff5}
+.cell[data-region="0"]{--tile:#9dd6bf}.cell[data-region="1"]{--tile:#d4b1e0}.cell[data-region="2"]{--tile:#fae49a}.cell[data-region="3"]{--tile:#f3b8a4}.cell[data-region="4"]{--tile:#b7ddee}
+.cell[data-conflict="true"]{box-shadow:inset 0 0 0 4px #a03649}.cell[data-hint="true"]{box-shadow:inset 0 0 0 4px #24624b}
+.tools{background:#e1cfae;border:1px solid var(--ink);border-radius:14px}.tools button[aria-pressed="true"]{background:var(--mint);color:var(--ink);box-shadow:0 2px 0 var(--ink);border:1px solid var(--ink)}.game-controls button,.game-bottom button{border-radius:10px}.game-actions button{background:var(--panel);border:1px solid var(--ink);min-height:40px}.game-bottom button{background:var(--gold);color:var(--ink);border:1px solid var(--ink);margin-top:4px}
+.worlds{padding:24px 0 42px;scroll-margin-top:24px}.worlds h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 20px}.world-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px}.world{min-width:0;border:2px solid var(--ink);border-radius:22px;background:var(--panel);padding:20px;box-shadow:var(--shadow)}.world h3{font-size:1.35rem;margin:10px 0 5px}.world p{margin:0;color:var(--ink);font-size:.94rem}.campaign{grid-row:span 2;padding:12px}.campaign img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--ink)}.campaign div{padding:6px 8px 12px}.world.daily{background:#b9e3d4}.world.tower{background:#e0c8ec}.world.ranks{grid-column:span 2;display:grid;grid-template-columns:70px 1fr;column-gap:16px;align-items:center;background:#fae49a}.world.ranks img{grid-row:span 2;width:70px;height:70px;border:2px solid var(--ink);border-radius:18px}.world.ranks h3{margin:0}.world-icon{display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--ink);border-radius:12px;background:#fffdf8;font-size:1.7rem;font-weight:700}.world-cta{margin:23px 0 0;color:var(--muted)}.world-cta a{font-weight:700;text-underline-offset:3px}
+.rule-grid article,.questions details{border:2px solid var(--ink);background:#fffdf8;box-shadow:0 3px 0 var(--ink)}.rule-icon{border:1px solid var(--ink)}.mint{background:var(--mint)}.lilac{background:var(--lilac)}.peach{background:#f9c5a6}.rules h2,.questions h2,.legal h1{letter-spacing:normal}.site-footer{border-top:2px solid var(--ink)}
+@media(max-width:930px){.hero{gap:20px}.hero-copy{padding:22px}.nav-links{gap:10px}}
+@media(max-width:740px){body::before{height:1120px;background-size:auto 1120px}.hero{padding-block:32px 48px}.hero-copy{padding:24px}.hero h1{font-size:clamp(2.4rem,7vw,3.5rem)}.world-grid{grid-template-columns:1fr 1fr;gap:12px}.campaign{grid-row:auto;grid-column:span 2;display:grid;grid-template-columns: minmax(100px,1fr) 1fr;align-items:center;gap:12px}.campaign img{max-height:240px}.world.ranks{grid-column:span 2}.nav-links>a[href="#worlds"]{display:none}.game{padding:16px}}
+@media(max-width:390px){.nav{padding-inline:9px}.brand{font-size:1.1rem}.nav-links{gap:5px}.hero-copy{padding:17px}.button{white-space:normal}.hero-actions .button{width:100%}.game{padding:10px}.game-controls button{padding-inline:6px}.world{padding:13px}.world h3{font-size:1.1rem}.game-top{gap:4px}.game h2{font-size:1.12rem}.progress{font-size:.72rem}}
