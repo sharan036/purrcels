@@ -9,14 +9,21 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src https://purrcels-api.devinnovations.co.in; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Operator sign-in · Purrcels Studio</title>
   <link rel="icon" href="../assets/favicon.png">
+  <link rel="preload" href="../assets/fredoka_one.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./dashboard.css?v=52">
+  <link rel="stylesheet" href="./dashboard.css?v=52.1">
   <script type="module" src="./app.js?v=8"></script>
 </head>
 <body>
   <main id="login-screen" class="login-screen">
     <div class="login-panel">
-      <section class="login-brand" aria-label="Purrcels Studio"><div class="login-wordmark"><img src="../assets/app-mark.webp" width="52" height="37" alt=""><span>Purrcels <b>Studio</b></span></div><div class="login-art" aria-hidden="true"><div class="login-tiles"><i></i><i></i><i></i><i></i><i><img src="../assets/cat.webp" alt=""></i><i></i><i></i><i></i><i></i></div></div><p>Sky Garden · Cat Logic Puzzle</p></section>
+      <section class="login-brand" aria-label="Purrcels Studio">
+        <div class="crest" aria-hidden="true">
+          <img src="../assets/crest.webp" width="512" height="512" alt="">
+          <span>Studio</span>
+        </div>
+        <span class="garden-title" aria-hidden="true">Purrcels</span>
+      </section>
       <section class="login-body" aria-labelledby="login-title">
         <h1 id="login-title">Operator sign-in</h1><p>Sign in to see game results and manage reviews.</p>
         <form id="login-form" method="post" autocomplete="on">
@@ -26,14 +33,14 @@
         </form>
         <p id="login-status" class="login-status" role="status" aria-live="polite">Connecting to the game server…</p>
         <button type="button" class="text-link" id="retry-login" hidden>Retry connection</button>
-        <a href="../" class="back-game">Back to Purrcels</a>
+        <a href="../" class="back-game"><span aria-hidden="true">←</span> Back to Purrcels</a>
       </section>
     </div>
   </main>
   <div id="studio-shell" hidden>
   <a href="#content" class="skip">Skip to dashboard</a>
   <aside class="sidebar" id="sidebar" aria-label="Studio navigation">
-    <div class="brand-wrap"><a class="brand" href="#overview" aria-label="Purrcels Studio overview"><img src="../assets/app-mark.webp" alt="" width="47" height="34"><span>Purrcels<span class="studio">Studio</span></span></a><button id="close-nav" class="square mobile-only" aria-label="Close navigation" data-icon="close"></button></div>
+    <div class="brand-wrap"><a class="brand" href="#overview" aria-label="Purrcels Studio overview"><img src="../assets/crest.webp" alt="" width="44" height="44"><span>Purrcels<span class="studio">Studio</span></span></a><button id="close-nav" class="square mobile-only" aria-label="Close navigation" data-icon="close"></button></div>
     <nav aria-label="Dashboard">
       <p class="nav-group">Workspace</p>
       <a href="#overview" data-view="overview"><i data-icon="overview"></i>Overview</a>
@@ -46,7 +53,7 @@
       <p class="nav-group second">Settings</p>
       <a href="#sources" data-view="sources"><i data-icon="database"></i>Data sources</a>
     </nav>
-    <div class="app-identity"><div class="app-picture"><img src="../assets/cat.webp" width="31" height="28" alt=""></div><div><b>Cat Logic Puzzle</b><span>Android · com.purrcels</span></div></div>
+    <div class="app-identity"><img class="app-picture" src="../assets/avatar_calico.webp" width="36" height="36" alt=""><div><b>Cat Logic Puzzle</b><span>Android · com.purrcels</span></div></div>
   </aside>
   <button id="nav-scrim" hidden aria-label="Close navigation"></button>
   <div class="workspace">

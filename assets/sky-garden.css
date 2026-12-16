@@ -1,0 +1,71 @@
+/* Shared with Studio. Keep the artwork, display type and raised plates in sync. */
+@font-face {
+  font-family: "Fredoka One";
+  src: url("fredoka_one.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: Nunito;
+  src: url("nunito-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --ink: #3b1d36;
+  --paper: #fffdf8;
+  --cream: #f6e5c9;
+  --orange: #ff7a2f;
+  --gold: #fad75f;
+  --jade: #67b8a5;
+  --tile-mint: #70bca8;
+  --tile-purple: #c896d2;
+  --tile-gold: #fbd45e;
+  --tile-orange: #f79d65;
+  --tile-pink: #ea85b5;
+  --garden: url("../assets/v45_sky_garden.webp");
+  --display: "Fredoka One", system-ui, sans-serif;
+  --copy: Nunito, system-ui, sans-serif;
+  --depth: 0 4px 0 var(--ink);
+}
+.crest {
+  display: grid;
+  justify-items: center;
+  position: relative;
+  width: var(--size, 154px);
+  margin-inline: auto;
+  padding-bottom: 13px;
+}
+.crest img {
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  border: 4px solid var(--ink);
+  border-radius: 21%;
+  box-shadow: 0 7px 0 var(--ink);
+}
+.crest span {
+  position: absolute;
+  bottom: 0;
+  white-space: nowrap;
+  padding: .6em 1.15em;
+  border-radius: 100px;
+  border: 2px solid var(--ink);
+  background: var(--gold);
+  box-shadow: var(--depth);
+  font: 400 .81rem/1.1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.garden-title {
+  display: block;
+  color: var(--ink);
+  font: 400 clamp(3.4rem, 7.6vw, 6.6rem)/1.1 var(--display);
+  letter-spacing: -.018em;
+  -webkit-text-stroke: .14em white;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 .072em 0 var(--ink)) drop-shadow(0 .07em .08em #3b1d3633);
+}
+@media (forced-colors: active) {
+  .garden-title { -webkit-text-stroke: 0; filter: none }
+}
