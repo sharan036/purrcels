@@ -296,3 +296,46 @@ body:has(.legal) { background: linear-gradient(transparent, var(--paper) 880px),
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important }
 }
+
+
+/* Lightweight Android-inspired cat reveal, locked starter and discovery feedback. */
+.cell { overflow: visible; }
+.cell .cat-sprite { z-index: 1; transform-origin: 50% 72%; }
+.cell.is-locked { cursor: not-allowed; }
+.starter-lock {
+  position: absolute; z-index: 2; top: 3px; right: 3px; display: grid; place-items: center;
+  width: 20px; height: 20px; border: 1.5px solid #704b20; border-radius: 50%;
+  background: #ffe49a; box-shadow: 0 1px 2px #3b1d3655; font: 700 11px/1 system-ui;
+}
+.cell.cat-arrive .cat-sprite { animation: purr-cat-pop .52s cubic-bezier(.2,1.55,.45,1) both; }
+.cell.cat-grand .cat-sprite { animation: purr-cat-victory .9s ease-in-out both; }
+.cat-sparkles { position: absolute; z-index: 3; inset: 0; pointer-events: none; animation: purr-sparkle-fade .62s ease-out both; }
+.cat-sparkles i {
+  position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 2px;
+  background: #fff8b8; box-shadow: 0 0 7px #fff3a0;
+  transform: rotate(var(--spark-angle)) translateY(calc(-1 * var(--spark-distance))) scale(.2);
+  animation: purr-sparkle .62s cubic-bezier(.15,.75,.3,1) both;
+}
+.cat-sparkles i:nth-child(3n) { background: #f6a6c9; }
+.cat-sparkles i:nth-child(3n + 1) { background: #fff; }
+.game[data-solved="true"] .cell:not(.is-locked) .cat-sprite { animation: purr-cat-victory 1.1s ease-in-out infinite; }
+@keyframes purr-cat-pop {
+  0% { opacity: .25; transform: translateY(9px) scale(.35) rotate(-12deg); }
+  68% { opacity: 1; transform: translateY(-3px) scale(1.13) rotate(5deg); }
+  100% { transform: translateY(0) scale(1) rotate(0); }
+}
+@keyframes purr-cat-victory {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  30% { transform: translateY(-5px) rotate(-7deg) scale(1.06); }
+  65% { transform: translateY(-2px) rotate(7deg) scale(1.03); }
+}
+@keyframes purr-sparkle {
+  0% { opacity: 0; transform: rotate(var(--spark-angle)) translateY(0) scale(.2); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--spark-angle)) translateY(calc(-1 * var(--spark-distance))) scale(1); }
+}
+@keyframes purr-sparkle-fade { 0%, 100% { opacity: 0; } 15%, 75% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .cell.cat-arrive .cat-sprite, .cell.cat-grand .cat-sprite,
+  .game[data-solved="true"] .cat-sprite, .cat-sparkles, .cat-sparkles i { animation: none !important; }
+}
