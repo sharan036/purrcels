@@ -53,7 +53,7 @@ if (typeof document !== 'undefined') {
       layer.append(spark);
     }
     cell.append(layer);
-    layer.addEventListener('animationend', () => layer.remove(), { once: true });
+    layer.addEventListener('animationend', event => { if (event.target === layer) layer.remove(); });
   }
 
   function show(message) {
